@@ -11,7 +11,7 @@ Theme=Tela-dark
 name=mist-glass
 
 [kcminputrc][Mouse]
-cursorTheme=breeze_cursors
+cursorTheme=MistIce
 
 [kwinrc][Effect-blur]
 BlurStrength=6

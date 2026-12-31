@@ -1,6 +1,6 @@
 # 雾璃 · Mist
 
-简体中文 · [English](README.en.md)　|　[实机预览](https://farnaherry.github.io/Mist/) · [下载 v0.1.0](https://github.com/FarnaHerry/Mist/releases/tag/v0.1.0) · [组件与调校](https://github.com/FarnaHerry/Mist/blob/main/mist/README.md)
+简体中文 · [English](README.en.md)　|　[实机预览](https://farnaherry.github.io/Mist/) · [下载 v0.1.1](https://github.com/FarnaHerry/Mist/releases/tag/v0.1.1) · [组件与调校](https://github.com/FarnaHerry/Mist/blob/main/mist/README.md)
 
 雾璃是为 KDE Plasma 6 设计的玻璃桌面主题。浅色的晨光与深色的月夜共用一套布局，切换明暗时可以保留面板和固定应用。
 
@@ -11,20 +11,28 @@
 - **系统界面**　从窗口装饰、Alt + Tab 到音量提示、锁屏壁纸和注销界面，使用配套的颜色与图标。
 - **可选应用样式**　为 Dolphin、系统设置、文件选择器和 Konsole 等提供玻璃效果，保留全局 Breeze 样式。
 
+## 冰璃指针 · v0.1.1
+
+![冰璃指针在浅色和深色背景下的效果](mist/previews/mist-ice.png)
+
+深浅两套主题都默认使用冰璃。共 35 种造型，包含忙碌和后台加载动画，提供 Plasma 矢量指针和 16 档 Xcursor 位图尺寸。[在线试用六种指针](https://farnaherry.github.io/Mist/#ice) · [查看指针源码](https://github.com/FarnaHerry/Mist/tree/v0.1.1/mist/cursors)
+
+**从 0.1.0 升级**时，在新版安装包中执行下方的安装与校验命令，然后在全局主题里重新应用雾璃，勾选「外观」中的「鼠标指针」。保留「桌面布局」未勾选，面板和固定应用就会保留。指针尺寸沿用当前设置。
+
 ## 安装
 
 已在 Fedora KDE 45、Plasma 6.8.4 和 Wayland 下测试。其他版本的 Plasma 组件可能有差异，尤其是 KRunner。建议使用 Python 3.12 以上版本，准备好 Bash、unzip、Qt 6 的 `qtpaths6` 或 `qtpaths-qt6` 以及 KDE 6 命令行工具。背景模糊需要启用 KWin 的「模糊」特效。
 
-下载 [Mist-0.1.0.zip](https://github.com/FarnaHerry/Mist/releases/download/v0.1.0/Mist-0.1.0.zip)，在下载目录以普通用户运行。若同时下载了同一版本的 `SHA256SUMS`，可先运行 `sha256sum -c SHA256SUMS`。
+下载 [Mist-0.1.1.zip](https://github.com/FarnaHerry/Mist/releases/download/v0.1.1/Mist-0.1.1.zip)，在下载目录以普通用户运行。若同时下载了同一版本的 `SHA256SUMS`，可先运行 `sha256sum -c SHA256SUMS`。
 
 ```sh
-unzip Mist-0.1.0.zip
-cd Mist-0.1.0/mist
+unzip Mist-0.1.1.zip
+cd Mist-0.1.1/mist
 python3 install.py
 python3 install.py --check
 ```
 
-安装程序只写入当前用户的数据目录，包含可离线安装的 Tela 图标。若从源码安装，直接进入仓库中的 `mist/` 目录执行两条 Python 命令。以下命令也在该目录运行。
+安装程序为当前用户离线安装雾璃、Tela 图标和冰璃指针，必要时会创建 `~/.icons/MistIce` 兼容链接。若从源码安装，直接进入仓库中的 `mist/` 目录执行两条 Python 命令。以下命令也在该目录运行。
 
 在使用 systemd 的桌面上，启用会话样式同步，然后注销并重新登录，让 Plasma 和 KRunner 加载新文件。
 

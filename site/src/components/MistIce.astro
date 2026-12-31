@@ -1,0 +1,73 @@
+---
+import arrow from '../assets/ice/default.svg?url';
+import pointer from '../assets/ice/pointer.svg?url';
+import text from '../assets/ice/text.svg?url';
+import move from '../assets/ice/move.svg?url';
+import resize from '../assets/ice/ew-resize.svg?url';
+import grab from '../assets/ice/grab.svg?url';
+
+interface Props { zh: boolean; day: string; night: string }
+const { zh, day, night } = Astro.props;
+const t = (cn: string, en: string) => zh ? cn : en;
+const shapes = [
+  { name: t('默认','Arrow'), src: arrow, hot: '6 3' },
+  { name: t('链接','Link'), src: pointer, hot: '14 4' },
+  { name: t('文本','Text'), src: text, hot: '20 20' },
+  { name: t('移动','Move'), src: move, hot: '20 20' },
+  { name: t('缩放','Resize'), src: resize, hot: '20 20' },
+  { name: t('抓取','Grab'), src: grab, hot: '20 20' }
+];
+---
+<section class="inside" id="ice" aria-labelledby="ice-title">
+  <div class="intro">
+    <h2 id="ice-title">{t('冰璃指针', 'Mist Ice cursors')}</h2>
+    <p>{t('圆角轮廓里，浅蓝的折面延伸到箭尾。35 种指针随雾璃一起安装，明暗切换时保留你的指针尺寸。','Ice-blue facets run from the tip to the stem. Both themes include 35 cursor shapes and keep your chosen size when you switch modes.')}</p>
+    <div class="choices" role="group" aria-label={t('选择指针', 'Choose a cursor')}>
+      {shapes.map(({name,src,hot}, i) => (
+        <button type="button" aria-pressed={i===0?'true':'false'} data-hot={hot} style={`cursor:url("${src}") ${hot},pointer`}>
+          <img src={src} alt="" width="32" height="32" />{name}
+        </button>
+      ))}
+    </div>
+    <small>{t('选择造型，移入画面试用。','Pick a shape, then move over the scene to try it.')}</small>
+  </div>
+  <div class="sample" style={`cursor:url("${arrow}") 6 3,auto`}>
+    <img class="night" src={night} alt="" loading="lazy" />
+    <img class="day" src={day} alt="" loading="lazy" />
+    <img class="large" src={arrow} alt="" width="136" height="136" />
+  </div>
+</section>
+<style>
+  #ice{display:grid;align-items:center;grid-template-columns:2fr 3fr;gap:8%;border-top:1px solid var(--edge);padding:80px 0}
+  p,small{color:var(--muted)}
+  p{margin:18px 0 24px}
+  small{display:block;margin-top:16px;font-size:14px}
+  .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  button{display:grid;justify-items:center;gap:6px;padding:12px 0 9px;border-radius:14px;border:1px solid var(--edge);font-size:14px}
+  button:hover,button[aria-pressed=true]{background:var(--surface);border-color:var(--accent)}
+  .sample{display:grid;place-items:center;position:relative;overflow:hidden;border-radius:20px;aspect-ratio:3/2;isolation:isolate}
+  img{pointer-events:none;user-select:none}
+  .day,.night{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;z-index:-1}
+  .day{opacity:0;transition:opacity .4s}
+  :global(html[data-theme=light]) .day{opacity:1}
+  .large{width:25%;height:auto;filter:drop-shadow(0 8px 15px #00255255)}
+  @media(max-width:750px){
+    #ice{grid-template-columns:1fr;gap:20px;padding:44px 0}
+    .choices{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+    button{font-size:12px;border-radius:10px;padding:8px 0}
+    button img{width:25px;height:25px}
+    .sample{border-radius:12px}
+  }
+  @media(max-width:360px){.choices{grid-template-columns:repeat(3,1fr)}}
+</style>
+<script>
+  const sample = document.querySelector<HTMLElement>('#ice .sample')!;
+  const large = sample.querySelector<HTMLImageElement>('.large')!;
+  const choices = document.querySelectorAll<HTMLButtonElement>('#ice [data-hot]');
+  choices.forEach(button => button.addEventListener('click', () => {
+    const src = button.querySelector('img')!.src;
+    large.src = src;
+    sample.style.cursor = `url("${src}") ${button.dataset.hot},auto`;
+    choices.forEach(item => item.setAttribute('aria-pressed',String(item === button)));
+  }));
+</script>

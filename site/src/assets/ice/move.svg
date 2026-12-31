@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<linearGradient id="glass" gradientUnits="userSpaceOnUse" x1="12" y1="3" x2="26" y2="37">
+<stop offset="0" stop-color="#99f8ff"/><stop offset="0.53" stop-color="#339eff"/><stop offset="1" stop-color="#2342d5"/>
+</linearGradient>
+<linearGradient id="ice" gradientUnits="userSpaceOnUse" x1="7" y1="5" x2="17" y2="33">
+<stop offset="0" stop-color="#58e5ff"/><stop offset="0.55" stop-color="#218cff"/><stop offset="1" stop-color="#1442cb"/>
+</linearGradient>
+</defs>
+<path d="M4 20H36M9 15 4 20 9 25M31 15 36 20 31 25M20 4V36M15 9 20 4 25 9M15 31 20 36 25 31" fill="none" stroke="#1554aa" stroke-width="5.85"/><path d="M4 20H36M9 15 4 20 9 25M31 15 36 20 31 25M20 4V36M15 9 20 4 25 9M15 31 20 36 25 31" fill="none" stroke="#f6feff" stroke-width="5.05"/><path d="M4 20H36M9 15 4 20 9 25M31 15 36 20 31 25M20 4V36M15 9 20 4 25 9M15 31 20 36 25 31" fill="none" stroke="url(#ice)" stroke-width="2.55"/>
+</svg>

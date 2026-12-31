@@ -3,7 +3,7 @@
     "Id": "local.mist.spaces",
     "Name": "雾璃 · 工作区",
     "Icon": "preferences-desktop-virtual",
-    "Version": "0.1.0",
+    "Version": "0.1.1",
     "License": "MIT"
   },
   "X-Plasma-API-Minimum-Version": "6.0",

@@ -3,7 +3,7 @@
     "Id": "local.mist.top",
     "Name": "雾璃 · 分段顶栏",
     "Icon": "preferences-desktop-theme",
-    "Version": "0.1.0",
+    "Version": "0.1.1",
     "License": "MIT"
   },
   "X-Plasma-ContainmentCategories": [

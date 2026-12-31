@@ -45,6 +45,8 @@ for variant in ('glass', 'light'):
 
 
 def same(a, b):
+    if a.is_symlink():
+        return b.is_symlink() and a.readlink() == b.readlink()
     if b.is_symlink() or not b.exists():
         return False
     if a.is_file():
@@ -55,6 +57,31 @@ def same(a, b):
 
 RUNNER = Path('mist/krunner')
 DROP_IN = Path('systemd/user/plasma-krunner.service.d/60-mist-style.conf')
+CURSOR = Path('icons/MistIce')
+
+
+def ice_cursors(stage):
+    archive = SOURCE.parent / "vendor/MistIce.tar.xz"
+    if not archive.is_file() or hashlib.sha256(archive.read_bytes()).hexdigest() != (
+            "e084735db9c98c2aa9a675ac3661e33b1ea47a46d231988e482047f7d06e3be4"):
+        raise SystemExit("缺少冰璃指针包或校验失败")
+    with tarfile.open(archive) as bundle:
+        bundle.extractall(stage / "icons", filter="data")
+
+
+def cursor_link(remove):
+    """Some Plasma versions enumerate ~/.icons but skip XDG_DATA_HOME/icons."""
+    link = Path.home() / ".icons" / CURSOR.name
+    target = TARGET / CURSOR
+    if link.parent.resolve() == target.parent.resolve():
+        return None
+    if link.is_symlink() and Path(os.path.abspath(link.parent / link.readlink())) == target:
+        return link if remove else None
+    if remove:
+        return None
+    if link.exists() or link.is_symlink():
+        raise SystemExit(f"已有同名指针，已保留原文件，请检查 {link}")
+    return link
 
 
 def runner_style(stage):
@@ -144,19 +171,21 @@ def main():
     with tempfile.TemporaryDirectory(prefix='mist-runner-') as temp:
         stage = Path(temp)
         if not args.remove:
+            ice_cursors(stage)
             runner_style(stage)
             location = str(TARGET).replace('%', '%%').replace('$', '$$')
             for service in SERVICES:
                 unit = (SOURCE/service).read_text()
                 (stage/service).write_text(unit.replace("@DATA@", location))
         sources = {part: SOURCE/part for part in PARTS}
-        sources.update({part: stage/part for part in (RUNNER, DROP_IN, *SERVICES)})
+        sources.update({part: stage/part for part in (RUNNER, DROP_IN, CURSOR, *SERVICES)})
         if not args.remove:
             sources.update(tela_icons(stage, args.check))
         install(args, sources)
 
 
 def install(args, sources):
+    link = cursor_link(args.remove)
     changed=[]
     for part,src in sources.items():
         dst = TARGET/part
@@ -170,11 +199,12 @@ def install(args, sources):
         elif not same(src,dst):
             changed.append(part)
     if args.check:
-        if changed:
-            raise SystemExit('缺少或有差异的组件\n' + '\n'.join(map(str,changed)))
-        print(f'已核对 {len(sources)} 个组件和 Tela 图标')
+        if changed or link:
+            issues = changed + ([link] if link else [])
+            raise SystemExit('缺少或有差异的组件\n' + '\n'.join(map(str,issues)))
+        print(f'已核对 {len(sources)} 个组件（含冰璃指针）和 Tela 图标')
         return
-    if not changed:
+    if not changed and not link:
         print('无需变更')
         return
     TARGET.mkdir(parents=True,exist_ok=True)
@@ -203,6 +233,13 @@ def install(args, sources):
                 if not args.remove:
                     (Path(temp)/part).rename(dst)
                     placed.append(part)
+            # Update the compatibility link last so a failure rolls back the files.
+            if link:
+                if args.remove:
+                    link.unlink()
+                else:
+                    link.parent.mkdir(parents=True, exist_ok=True)
+                    link.symlink_to(TARGET / CURSOR, target_is_directory=True)
         except BaseException:
             for part in reversed(placed):
                 (TARGET/part).rename(Path(temp)/part)
@@ -213,6 +250,8 @@ def install(args, sources):
         print('已保留原文件', backup)
     if placed:
         print(f'已安装 {len(placed)} 个组件到 {TARGET}')
+    if link:
+        print('已移除冰璃兼容链接' if args.remove else '已建立冰璃兼容链接', link)
     if RUNNER in changed or DROP_IN in changed:
         print('下次登录时更新 KRunner 样式，立即刷新可执行 systemctl --user daemon-reload && systemctl --user restart plasma-krunner.service')
     print('当前全局主题和桌面布局未改动')

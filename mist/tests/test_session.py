@@ -68,7 +68,7 @@ class SessionTests(unittest.TestCase):
             defaults = (path / 'defaults').read_text()
             self.assertIn('LayoutName=local.mist.switcher', defaults)
             self.assertIn('[ksplashrc][KSplash]\nTheme=' + theme, defaults)
-            self.assertIn('cursorTheme=breeze_cursors', defaults)
+            self.assertIn('[kcminputrc][Mouse]\ncursorTheme=MistIce', defaults)
             splash = path / 'splash/Splash.qml'
             src = f'../../../../../wallpapers/MistTide/contents/{images}/1536x1024.png'
             self.assertIn(src, splash.read_text())

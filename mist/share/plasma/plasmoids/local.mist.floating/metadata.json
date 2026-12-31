@@ -3,7 +3,7 @@
     "Id": "local.mist.floating",
     "Name": "雾璃 · 顶栏保持悬浮",
     "Icon": "configure-toolbars",
-    "Version": "0.1.0",
+    "Version": "0.1.1",
     "License": "MIT"
   },
   "X-Plasma-API-Minimum-Version": "6.0",

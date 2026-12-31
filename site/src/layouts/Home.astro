@@ -1,5 +1,7 @@
 ---
 import '../styles/site.css';
+import { version } from '../../package.json';
+import MistIce from '../components/MistIce.astro';
 import night from '../../../mist/share/wallpapers/MistTide/contents/images_dark/1536x1024.png?url';
 import day from '../../../mist/share/wallpapers/MistTide/contents/images/1536x1024.png?url';
 import desktopDark from '../../../mist/share/plasma/look-and-feel/local.mist.glass/contents/previews/fullscreenpreview.jpg?url';
@@ -16,17 +18,17 @@ const zh = lang === 'zh-CN';
 const t = (cn:string, en:string) => zh ? cn : en;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
 const repo = 'https://github.com/FarnaHerry/Mist';
-const release = repo+'/releases/tag/v0.1.0';
-const download = repo+'/releases/download/v0.1.0/Mist-0.1.0.zip';
+const release = repo+'/releases/tag/v'+version;
+const download = `${repo}/releases/download/v${version}/Mist-${version}.zip`;
 const guide = repo+'/blob/main/'+t('README.md','README.en.md');
-const description = t('为 KDE Plasma 6 设计的玻璃主题。三段悬浮顶栏、居中应用坞，以及随明暗切换的松屿壁纸。','A glass theme for KDE Plasma 6 with floating panels, a centered dock and matching day and night wallpapers.');
+const description = t('为 KDE Plasma 6 设计的玻璃主题。三段悬浮顶栏、居中应用坞、冰璃指针和明暗配套壁纸。','A glass theme for KDE Plasma 6 with floating panels, a centered dock, Mist Ice cursors and matching day and night wallpapers.');
 const views = [
   [t('桌面布局','Desktop'),desktopDark,desktopLight,t('启动器、时钟和系统托盘分居顶栏三段。悬停底部应用坞，图标轻轻上浮。','Three floating panels separate the launcher, clock and system tray. Dock icons lift on hover.')],
   [t('窗口切换','Alt + Tab'),switchDark,switchLight,t('按 Alt + Tab 浏览实时缩略图。高亮边框和短线标出当前窗口。','Press Alt + Tab for live thumbnails. A fine outline and a short bar mark the selected window.')],
   [t('文件管理器','Dolphin'),dolphinDark,dolphinLight,t('可选的 Kvantum 样式让文件区、工具栏和侧栏共享一层磨砂背景。','An optional Kvantum style places the toolbar, sidebar and files on a single frosted surface.')],
   [t('终端','Konsole'),termDark,termLight,t('Konsole 配色方案保留清晰的文字，背景模糊交由 KWin 处理。','Konsole keeps text crisp while KWin blurs the desktop behind it.')]
 ];
-const command = 'unzip Mist-0.1.0.zip\ncd Mist-0.1.0/mist\npython3 install.py\npython3 install.py --check';
+const command = `unzip Mist-${version}.zip\ncd Mist-${version}/mist\npython3 install.py\npython3 install.py --check`;
 ---
 <!doctype html>
 <html lang={lang} data-theme="dark">
@@ -48,7 +50,7 @@ const command = 'unzip Mist-0.1.0.zip\ncd Mist-0.1.0/mist\npython3 install.py\np
       <img class="sea sunlit" src={day} alt="" fetchpriority="low" />
       <header>
         <a class="brand" href="#home"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12.5 12.5H7A5.5 5.5 0 1 1 12.5 7ZM15.5 12.5V7a5.5 5.5 0 1 1 5.5 5.5ZM15.5 15.5H21a5.5 5.5 0 1 1-5.5 5.5ZM12.5 15.5V21a5.5 5.5 0 1 1-5.5-5.5Z"/></svg>Mist</a>
-        <nav><a href="#preview">{t('实机预览','Preview')}</a><a href="#install">{t('安装','Install')}</a><a href={release}>{t('版本记录','Releases')}</a></nav>
+        <nav><a href="#preview">{t('实机预览','Preview')}</a><a href="#ice">{t('冰璃指针','Cursors')}</a><a href="#install">{t('安装','Install')}</a><a href={release}>{t('版本记录','Releases')}</a></nav>
         <a class="language" href={zh?base+'en/':base} hreflang={zh?'en':'zh-CN'}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg>{t('English','简体中文')}</a>
       </header>
       <div class="center">
@@ -56,7 +58,7 @@ const command = 'unzip Mist-0.1.0.zip\ncd Mist-0.1.0/mist\npython3 install.py\np
         <h1>{t('雾璃','Mist')}</h1>
         <p class="subtitle">{t('为 KDE Plasma 6 设计的玻璃桌面主题','A glass desktop theme for KDE Plasma 6')}</p>
         <div class="actions">
-          <a class="primary" href={download}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>{t('下载','Download')} v0.1.0</a>
+          <a class="primary" href={download}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>{t('下载','Download')} v{version}</a>
           <a class="secondary" href={repo}>GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         </div>
       </div>
@@ -80,6 +82,7 @@ const command = 'unzip Mist-0.1.0.zip\ncd Mist-0.1.0/mist\npython3 install.py\np
         </figure>)}
       </div>
     </section>
+    <MistIce {zh} {day} {night} />
     <section class="inside install" id="install">
       <div>
         <h2>{t('安装雾璃','Install Mist')}</h2>
@@ -88,7 +91,7 @@ const command = 'unzip Mist-0.1.0.zip\ncd Mist-0.1.0/mist\npython3 install.py\np
       </div>
       <div>
         <div class="code"><pre><code>{command}</code></pre><button id="copy" data-done={t('已复制','Copied')}>{t('复制','Copy')}</button></div>
-        <p>{t('在系统设置的「全局主题」中选择雾璃。只勾选「外观」可保留当前面板。勾选「桌面布局」会重建面板，建议先备份。','Choose Mist in Global Theme. Select Appearance only to keep your panels. Desktop Layout rebuilds the panels, so back them up first.')}</p>
+        <p>{t('在系统设置的「全局主题」中选择雾璃。升级时选择「外观」中的「鼠标指针」即可启用冰璃。勾选「桌面布局」会重建面板，建议先备份。','Choose Mist in Global Theme. To enable Mist Ice on upgrade, select Cursors under Appearance. Desktop Layout rebuilds the panels, so back them up first.')}</p>
       </div>
     </section>
   </main>

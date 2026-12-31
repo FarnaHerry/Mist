@@ -8,6 +8,12 @@
 
 预览来自独立测试会话。部分旧预览仍使用 Breeze 图标。系统托盘的图标取决于设备状态和个人设置。
 
+## 冰璃指针
+
+![冰璃指针](previews/mist-ice.png)
+
+从 0.1.0 升级后，在「全局主题」中重新应用雾璃的外观并勾选「鼠标指针」，无需重建桌面布局。[在线试用](https://farnaherry.github.io/Mist/#ice) · [构建与校验](cursors/README.md)
+
 ## 浅色和深色
 
 打开系统设置中的「全局主题」，选择「雾璃（浅色）」或「雾璃（深色）」。夜灯单独控制屏幕色温。
@@ -19,7 +25,9 @@
 
 两套主题都用自制的「雾璃」KWin 窗口装饰。标题居中，顶角半径 12 像素，按钮沿用系统设定的顺序。若逐项选择外观组件，请勾选「窗口装饰」。应用自行绘制的标题栏由应用控制。
 
-两套主题都指定 Breeze 指针、雾璃启动画面和 Alt+Tab 的「雾璃 · 窗口」。更新主题时如果「系统设置」已经打开，建议关闭后重新打开，以便重新读取主题组件列表。
+两套主题都默认使用「冰璃 · Mist Ice」指针，保留个人设置的指针尺寸。若逐项选择外观组件，请勾选「鼠标指针」。冰璃随雾璃离线安装，同时提供 Plasma 矢量指针和 Xcursor 位图。仅安装文件不会切换当前指针。
+
+两套主题都指定雾璃启动画面和 Alt+Tab 的「雾璃 · 窗口」。更新主题时如果「系统设置」已经打开，建议关闭后重新打开，以便重新读取主题组件列表。
 
 [Dolphin 浅色实测](previews/dolphin-light.png) · [Dolphin 深色实测](previews/dolphin-dark.png)
 
@@ -88,7 +96,7 @@ FrameSvg 定义圆角、细边和模糊区域，由 KWin 的模糊效果处理�
 
 ## 安装与切换
 
-在此目录执行以下命令，安装并校验当前用户的 10 个 Plasma 组件、KWin 窗口装饰、Alt+Tab 切换器、虚拟桌面脚本、会话图标和同步工具、Kvantum 应用样式、Konsole 配色和切换工具、Tela、启动器图标、两组明暗壁纸包和 KRunner 样式。使用过「Mist · 时钟搜索」试验版时，先在编辑模式下移除该部件，让 Alt + 空格回到 KRunner。
+在此目录执行以下命令，安装并校验当前用户的 10 个 Plasma 组件、KWin 窗口装饰、Alt+Tab 切换器、虚拟桌面脚本、会话图标和同步工具、Kvantum 应用样式、Konsole 配色和切换工具、Tela、冰璃指针、启动器图标、两组明暗壁纸包和 KRunner 样式。使用过「Mist · 时钟搜索」试验版时，先在编辑模式下移除该部件，让 Alt + 空格回到 KRunner。
 
 ```sh
 python3 install.py
@@ -111,6 +119,8 @@ python3 share/mist/session.py --remove --notify
 python3 install.py --remove
 systemctl --user daemon-reload
 ```
+
+安装程序从 `vendor/MistIce.tar.xz` 部署冰璃，在需要时创建 `~/.icons/MistIce` 兼容链接。卸载时，冰璃和其他雾璃组件会移到备份目录，兼容链接会移除。
 
 安装包的 `vendor/Tela-icon-theme.tar.gz` 是上游源码包，包含作者信息和 GPLv3 许可证。缺少图标时，安装程序会在临时目录中使用 Bash 和 `gtk-update-icon-cache` 离线生成标准配色，向用户图标目录补齐 `Tela`、`Tela-light` 和 `Tela-dark`。已有目录会保留。卸载雾璃时，其他主题也可使用的 Tela 图标会留在原处。
 

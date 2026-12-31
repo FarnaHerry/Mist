@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<linearGradient id="glass" gradientUnits="userSpaceOnUse" x1="12" y1="3" x2="26" y2="37">
+<stop offset="0" stop-color="#99f8ff"/><stop offset="0.53" stop-color="#339eff"/><stop offset="1" stop-color="#2342d5"/>
+</linearGradient>
+<linearGradient id="ice" gradientUnits="userSpaceOnUse" x1="7" y1="5" x2="17" y2="33">
+<stop offset="0" stop-color="#58e5ff"/><stop offset="0.55" stop-color="#218cff"/><stop offset="1" stop-color="#1442cb"/>
+</linearGradient>
+</defs>
+<path d="M11 20 8 9Q8 4 13 7L16 16 15 5Q17 1 20 5L21 15 23 6Q26 3 28 7L27 17 31 10Q35 8 35 13L33 26 30 36H15L5 23Q2 17 7 18Z" fill="none" stroke="#1554aa" stroke-width="2.45"/><path d="M11 20 8 9Q8 4 13 7L16 16 15 5Q17 1 20 5L21 15 23 6Q26 3 28 7L27 17 31 10Q35 8 35 13L33 26 30 36H15L5 23Q2 17 7 18Z" fill="url(#glass)" fill-opacity="1"/><path d="M6 20 20 25 15 35Z" fill="#96e7ff" fill-opacity="0.6"/><path d="M20 25 33.6 20.5 30 35.7Z" fill="#1547d7" fill-opacity="0.64"/><path d="M6 20 20 25 33.6 20.5M20 25 15 35" fill="none" stroke="#dcffff" stroke-width="0.85"/><path d="M16 15V18M21 14V17M27 16V19" fill="none" stroke="#f6feff" stroke-width="1.6"/><path d="M11 20 8 9Q8 4 13 7L16 16 15 5Q17 1 20 5L21 15 23 6Q26 3 28 7L27 17 31 10Q35 8 35 13L33 26 30 36H15L5 23Q2 17 7 18Z" fill="none" stroke="#f6feff" stroke-width="1.6"/>
+</svg>

@@ -3,7 +3,7 @@
     "Id": "local.mist.hover",
     "Name": "雾璃 · 程序坞悬停",
     "Icon": "input-mouse",
-    "Version": "0.1.0",
+    "Version": "0.1.1",
     "License": "MIT"
   },
   "X-Plasma-API-Minimum-Version": "6.0",

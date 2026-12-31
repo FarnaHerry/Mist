@@ -3,7 +3,7 @@
     "Id": "local.mist.dock",
     "Name": "雾璃 · 悬浮程序坞",
     "Icon": "preferences-desktop-theme",
-    "Version": "0.1.0",
+    "Version": "0.1.1",
     "License": "MIT"
   },
   "X-Plasma-ContainmentCategories": [
