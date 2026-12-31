@@ -50,4 +50,6 @@ QTest.qWait(145)
 assert center() == 205
 root.detach()
 assert native.isVisible() and not mark.isVisible()
+root.changeFrame()
+assert root.findChild(QQuickItem, "other").isVisible() and not mark.isVisible()
 print("顶栏短圆线、展开箭头、图标切换、淡出与回退均通过")

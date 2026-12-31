@@ -39,14 +39,14 @@ PlasmaCore.Window {
             visible: pill.total <= 12
             Repeater {
                 model: Math.min(12, pill.total)
-                Rectangle {
+                SelectionMark {
                     required property int index
                     height: 6
-                    width: index === pill.selected ? 20 : 6
-                    radius: 3
-                    color: index === pill.selected ? (Kirigami.Theme.backgroundColor.hslLightness < 0.5 ? "#86daff" : "#1267ad") : Qt.alpha(Kirigami.Theme.textColor, 0.36)
-                    Behavior on width { enabled: pill.visible; NumberAnimation { duration: Kirigami.Units.shortDuration } }
-                    Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+                    selected: index === pill.selected
+                    selectedWidth: 20
+                    accent: Kirigami.Theme.backgroundColor.hslLightness < 0.5 ? "#86daff" : "#1267ad"
+                    restingColor: Qt.alpha(Kirigami.Theme.textColor, 0.36)
+                    animateWidth: pill.visible
                 }
             }
         }

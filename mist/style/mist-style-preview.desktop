@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Mist Style Preview
+Name[zh_CN]=雾璃控件预览
+Comment=Test the Mist Qt 6 application style
+Comment[zh_CN]=试用雾璃 Qt 6 应用程序样式
+Icon=mist-launcher-symbolic
+Exec=mist-style-preview
+Terminal=false
+Categories=Qt;KDE;Settings;DesktopSettings;
+StartupNotify=true

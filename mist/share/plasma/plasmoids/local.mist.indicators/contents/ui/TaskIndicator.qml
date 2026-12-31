@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import "Mist.js" as Mist
 import org.kde.kirigami as Kirigami
 
 Item {
@@ -33,9 +34,9 @@ Item {
     readonly property real thickness: diameter + (barHeight - diameter) * progress
     readonly property bool split: 2 * separation > width - thickness
     readonly property bool dark: Kirigami.Theme.backgroundColor.hslLightness < 0.5
-    readonly property color resting: dark ? "#eff5ff" : "#142a46"
+    readonly property color resting: dark ? "#eff5ff" : Mist.textLight
     readonly property color ink: Qt.tint(resting,
-        Qt.alpha(dark ? "#85dcff" : "#1255ae", progress))
+        Qt.alpha(dark ? Mist.accentDark : Mist.accentLight, progress))
     width: diameter + separation + (barWidth - diameter) * progress
     height: 8
     readonly property real dotOpacity: 0.82 + 0.18 * hover - (0.34 - 0.19 * hover) * dim

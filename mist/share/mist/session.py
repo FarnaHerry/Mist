@@ -1,12 +1,16 @@
 """Keep the session chooser and KWin defaults in sync with Plasma's global theme."""
 from pathlib import Path
-import argparse
 import os
 import subprocess
 import tempfile
 
+if __package__:
+    from . import theme_sync
+else:
+    import theme_sync
+
 DEFAULTS = Path(os.environ.get('XDG_CONFIG_HOME') or Path.home() / '.config') / 'kdedefaults'
-THEMES = ('local.mist.glass', 'local.mist.light')
+THEMES = theme_sync.THEMES
 LOGOUT = DEFAULTS / 'ksmserver-logout-greeterrc'
 PALETTE = """# Managed by Mist Glass
 [Icons]
@@ -29,6 +33,38 @@ def update_logout(active):
         LOGOUT.unlink()
 
 
+def noise_edits(path, active):
+    """Change only our fallback in kdedefaults. Personal kwinrc has priority."""
+    if path.is_symlink():
+        return
+
+    def read(key):
+        if not path.exists():
+            return ''
+        return subprocess.check_output(['kreadconfig6', '--file', str(path),
+                                        '--group', 'Effect-blur', '--key', key], text=True).strip()
+
+    marker = 'MistNoiseDefault'
+    key = 'NoiseStrength'
+    if active:
+        # With zero noise KWin skips the extra additive pass after blur.
+        if not read(key) and read(marker) in ('', 'true'):
+            yield marker, ('',), 'true'
+            yield key, ('',), '0'
+    elif read(marker) == 'true':
+        if read(key) == '0':
+            yield key, ('0',), None
+        yield marker, ('true',), None
+
+
+RELOAD_BLUR = ('qdbus-qt6', 'org.kde.KWin', '/Effects',
+               'org.kde.kwin.Effects.reconfigureEffect', 'blur')
+
+
+def reload_blur():
+    subprocess.run(RELOAD_BLUR, check=False)
+
+
 def release_default(filename, group, key, owned):
     """Some look-and-feel packages don't reset entries they don't ship."""
     path = DEFAULTS / filename
@@ -41,22 +77,25 @@ def release_default(filename, group, key, owned):
     return True
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--remove', action='store_true')
-    parser.add_argument('--notify', action='store_true')
-    args = parser.parse_args()
-    package = DEFAULTS / 'package'
-    if not args.remove and (not package.is_file() or not package.read_text().strip()):
-        return
-    active = not args.remove and package.read_text().strip() in THEMES
+def sync(package):
+    active = package in THEMES
     update_logout(active)
+    notifications = []
+    kwin = DEFAULTS / 'kwinrc'
+    blur_changed = False
+    for key, _, value in noise_edits(kwin, active):
+        subprocess.run(['kwriteconfig6', '--file', str(kwin), '--group', 'Effect-blur',
+                        '--key', key, value or '--delete'], check=True)
+        blur_changed |= key == 'NoiseStrength'
+    if blur_changed:
+        notifications.append(RELOAD_BLUR)
     if not active:
         changed = release_default('kwinrc', 'TabBox', 'LayoutName', ('local.mist.switcher',))
         release_default('ksplashrc', 'KSplash', 'Theme', THEMES)
-        if changed and args.notify and os.environ.get('DBUS_SESSION_BUS_ADDRESS'):
-            subprocess.run(['qdbus-qt6', 'org.kde.KWin', '/KWin', 'reconfigure'], check=False)
+        if changed:
+            notifications.append(('qdbus-qt6', 'org.kde.KWin', '/KWin', 'reconfigure'))
+    return notifications
 
 
 if __name__ == '__main__':
-    main()
+    theme_sync.main(DEFAULTS, sync)

@@ -5,7 +5,7 @@
         "Name": "Mist Glass",
         "Name[zh_CN]": "雾璃",
         "Description": "Soft glass window frame with centered titles",
-        "Version": "0.1",
+        "Version": "0.2.0",
         "License": "GPL-3.0-or-later"
     }
 }

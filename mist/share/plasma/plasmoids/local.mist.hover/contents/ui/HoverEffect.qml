@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import "Mist.js" as Mist
 import org.kde.kirigami as K
 
 // 图标在自己的容器内升起。按钮、窗口圆点、拖放范围和相邻应用不参与变换。
@@ -11,7 +12,16 @@ Item {
     required property bool night
     required property bool hovered
     property bool dragging: false
-    readonly property bool raised: !!button && !!icon && enabled && visible && hovered && !dragging
+    property bool keyboard: false
+    Connections {
+        target: effect.button
+        function onActiveFocusChanged() {
+            effect.keyboard = !!effect.button?.activeFocus && !effect.hovered
+        }
+    }
+    onHoveredChanged: if (hovered) keyboard = false
+    readonly property bool raised: !!button && !!icon && !!scaleTarget && enabled && visible
+        && (hovered || keyboard) && !dragging
     readonly property real speed: K.Units.longDuration / 200
     readonly property real unit: Math.min(1, (button?.height ?? 0) / 60)
     parent: button
@@ -28,7 +38,7 @@ Item {
         easing.bezierCurve: [0,0,0.58,1,1,1]
     }
     readonly property bool animate: enabled && visible && !dragging && speed > 0
-    Behavior on lift { enabled: effect.animate; Ease { duration: Math.round(150 * effect.speed) } }
+    Behavior on lift { enabled: effect.animate; Ease { duration: Math.round(Mist.transitionMs * effect.speed) } }
     Behavior on zoom { enabled: effect.animate; EaseOut { duration: Math.round(200 * effect.speed) } }
 
     // 应用图标已有独立的按压缩放。缩放上一级 Loader，让两个动画可叠加。

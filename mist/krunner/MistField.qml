@@ -11,10 +11,10 @@ Extras.NativeSearchField {
     readonly property var host: Window.window
     readonly property var surface: host?.LS.Window ?? null
     property bool mist: false
-    property bool attached: false
+    readonly property bool attached: !!frame && !!host
     property Item frame: null
     readonly property int edges: Qt.LeftEdge | Qt.RightEdge | Qt.BottomEdge
-    readonly property bool atTop: attached && mist && !!surface && surface.margins.top === 0
+    readonly property bool atTop: attached && mist && !!surface && surface.margins?.top === 0
     readonly property bool coveringPanels: atTop && !!host?.visible
 
     // Share visibility, not the active task. A virtual desktop change can
@@ -46,15 +46,15 @@ Extras.NativeSearchField {
     // Keep the native top edge hit area. A gap lets the clock panel take
     // edge events while KRunner is open over a fullscreen window.
     function syncFrame() {
-        if (!attached || !host || surface?.margins.top !== 0) return
+        if (!attached || !host || surface?.margins?.top !== 0) return
         const borders = mist ? edges | Qt.TopEdge : edges
         if (host.borders !== borders) host.borders = borders
     }
     onHostChanged: {
-        attached = false
+        frame = null
         if (host) Qt.callLater(function() {
-            if (!field.host || field.surface?.scope !== "krunner") return
-            for (const item of field.host.contentItem.children) {
+            if (!field.host || !("borders" in field.host) || field.surface?.scope !== "krunner") return
+            for (const item of field.host.contentItem?.children ?? []) {
                 const bg = item.children.find(c => c.imagePath === "dialogs/background")
                 if (bg) {
                     field.frame = bg
@@ -62,13 +62,14 @@ Extras.NativeSearchField {
                 }
             }
             field.mist = style.hasElement("mist-hint-krunner")
-            field.attached = true
+            field.syncLayer()
             field.syncFrame()
         })
     }
     onMistChanged: syncFrame()
     Connections {
         target: field.surface
+        ignoreUnknownSignals: true
         function onLayerChanged() { field.syncLayer() }
         function onMarginsChanged() { field.syncFrame() }
     }
@@ -79,7 +80,7 @@ Extras.NativeSearchField {
     Binding {
         target: field.frame
         property: "imagePath"
-        when: !!field.frame && field.attached && field.mist
+        when: field.attached && field.mist
         value: field.atTop ? "dialogs/mist-runner-top" : "dialogs/mist-runner"
     }
 }

@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="230" viewBox="0 0 240 230">
+  <style id="current-color-scheme" type="text/css">
+    .ColorScheme-Text { color:#fcfcfc; }
+    .ColorScheme-ButtonFocus { color:#3daee9; }
+    .ColorScheme-NeutralText { color:#f67400; }
+    .ColorScheme-PositiveText { color:#27ae60; }
+  </style>
+  <rect id="hint-stretch-borders" x="1" y="220" width="1" height="1" fill="none"/>
+  <!-- normal -->
+  <rect id="normal-topleft" x="4" y="4" width="4" height="4" fill="none"/>
+  <rect id="normal-top" x="8" y="4" width="43" height="4" fill="none"/>
+  <rect id="normal-topright" x="51" y="4" width="4" height="4" fill="none"/>
+  <rect id="normal-left" x="4" y="8" width="4" height="36" fill="none"/>
+  <rect id="normal-center" x="8" y="8" width="43" height="36" fill="none"/>
+  <rect id="normal-right" x="51" y="8" width="4" height="36" fill="none"/>
+  <rect id="normal-bottomleft" x="4" y="44" width="4" height="8" fill="none"/>
+  <g id="normal-bottom">
+    <rect x="8" y="44" width="43" height="8" fill="none"/>
+    <circle cx="29.5" cy="48" r="2" class="ColorScheme-Text" fill="currentColor" opacity="0.82"/>
+  </g>
+  <rect id="normal-bottomright" x="51" y="44" width="4" height="8" fill="none"/>
+  <rect id="normal-hint-top-margin" x="14" y="16" width="4" height="4" fill="none"/>
+  <rect id="normal-hint-bottom-margin" x="20" y="16" width="4" height="4" fill="none"/>
+  <rect id="normal-hint-left-margin" x="26" y="16" width="4" height="4" fill="none"/>
+  <rect id="normal-hint-right-margin" x="32" y="16" width="4" height="4" fill="none"/>
+  <!-- minimized -->
+  <rect id="minimized-topleft" x="64" y="4" width="4" height="4" fill="none"/>
+  <rect id="minimized-top" x="68" y="4" width="43" height="4" fill="none"/>
+  <rect id="minimized-topright" x="111" y="4" width="4" height="4" fill="none"/>
+  <rect id="minimized-left" x="64" y="8" width="4" height="36" fill="none"/>
+  <rect id="minimized-center" x="68" y="8" width="43" height="36" fill="none"/>
+  <rect id="minimized-right" x="111" y="8" width="4" height="36" fill="none"/>
+  <rect id="minimized-bottomleft" x="64" y="44" width="4" height="8" fill="none"/>
+  <g id="minimized-bottom">
+    <rect x="68" y="44" width="43" height="8" fill="none"/>
+    <circle cx="89.5" cy="48" r="2" class="ColorScheme-Text" fill="currentColor" opacity="0.48"/>
+  </g>
+  <rect id="minimized-bottomright" x="111" y="44" width="4" height="8" fill="none"/>
+  <rect id="minimized-hint-top-margin" x="74" y="16" width="4" height="4" fill="none"/>
+  <rect id="minimized-hint-bottom-margin" x="80" y="16" width="4" height="4" fill="none"/>
+  <rect id="minimized-hint-left-margin" x="86" y="16" width="4" height="4" fill="none"/>
+  <rect id="minimized-hint-right-margin" x="92" y="16" width="4" height="4" fill="none"/>
+  <!-- focus -->
+  <rect id="focus-topleft" x="124" y="4" width="4" height="4" fill="none"/>
+  <rect id="focus-top" x="128" y="4" width="43" height="4" fill="none"/>
+  <rect id="focus-topright" x="171" y="4" width="4" height="4" fill="none"/>
+  <rect id="focus-left" x="124" y="8" width="4" height="36" fill="none"/>
+  <rect id="focus-center" x="128" y="8" width="43" height="36" fill="none"/>
+  <rect id="focus-right" x="171" y="8" width="4" height="36" fill="none"/>
+  <rect id="focus-bottomleft" x="124" y="44" width="4" height="8" fill="none"/>
+  <g id="focus-bottom">
+    <rect x="128" y="44" width="43" height="8" fill="none"/>
+    <rect x="141.5" y="46.5" width="16" height="3" rx="1.5" fill="@ACCENT@"/>
+  </g>
+  <rect id="focus-bottomright" x="171" y="44" width="4" height="8" fill="none"/>
+  <rect id="focus-hint-top-margin" x="134" y="16" width="4" height="4" fill="none"/>
+  <rect id="focus-hint-bottom-margin" x="140" y="16" width="4" height="4" fill="none"/>
+  <rect id="focus-hint-left-margin" x="146" y="16" width="4" height="4" fill="none"/>
+  <rect id="focus-hint-right-margin" x="152" y="16" width="4" height="4" fill="none"/>
+  <!-- attention -->
+  <rect id="attention-topleft" x="184" y="4" width="4" height="4" fill="none"/>
+  <rect id="attention-top" x="188" y="4" width="43" height="4" fill="none"/>
+  <rect id="attention-topright" x="231" y="4" width="4" height="4" fill="none"/>
+  <rect id="attention-left" x="184" y="8" width="4" height="36" fill="none"/>
+  <rect id="attention-center" x="188" y="8" width="43" height="36" fill="none"/>
+  <rect id="attention-right" x="231" y="8" width="4" height="36" fill="none"/>
+  <rect id="attention-bottomleft" x="184" y="44" width="4" height="8" fill="none"/>
+  <g id="attention-bottom">
+    <rect x="188" y="44" width="43" height="8" fill="none"/>
+    <rect x="206" y="46" width="7" height="4" rx="2" class="ColorScheme-NeutralText" fill="currentColor" opacity="1"/>
+  </g>
+  <rect id="attention-bottomright" x="231" y="44" width="4" height="8" fill="none"/>
+  <rect id="attention-hint-top-margin" x="194" y="16" width="4" height="4" fill="none"/>
+  <rect id="attention-hint-bottom-margin" x="200" y="16" width="4" height="4" fill="none"/>
+  <rect id="attention-hint-left-margin" x="206" y="16" width="4" height="4" fill="none"/>
+  <rect id="attention-hint-right-margin" x="212" y="16" width="4" height="4" fill="none"/>
+  <!-- normal-hover -->
+  <rect id="normal-hover-topleft" x="4" y="60" width="4" height="4" fill="none"/>
+  <rect id="normal-hover-top" x="8" y="60" width="43" height="4" fill="none"/>
+  <rect id="normal-hover-topright" x="51" y="60" width="4" height="4" fill="none"/>
+  <rect id="normal-hover-left" x="4" y="64" width="4" height="36" fill="none"/>
+  <rect id="normal-hover-center" x="8" y="64" width="43" height="36" fill="none"/>
+  <rect id="normal-hover-right" x="51" y="64" width="4" height="36" fill="none"/>
+  <rect id="normal-hover-bottomleft" x="4" y="100" width="4" height="8" fill="none"/>
+  <g id="normal-hover-bottom">
+    <rect x="8" y="100" width="43" height="8" fill="none"/>
+    <circle cx="29.5" cy="104" r="2.5" class="ColorScheme-Text" fill="currentColor" opacity="1"/>
+  </g>
+  <rect id="normal-hover-bottomright" x="51" y="100" width="4" height="8" fill="none"/>
+  <rect id="normal-hover-hint-top-margin" x="14" y="72" width="4" height="4" fill="none"/>
+  <rect id="normal-hover-hint-bottom-margin" x="20" y="72" width="4" height="4" fill="none"/>
+  <rect id="normal-hover-hint-left-margin" x="26" y="72" width="4" height="4" fill="none"/>
+  <rect id="normal-hover-hint-right-margin" x="32" y="72" width="4" height="4" fill="none"/>
+  <!-- minimized-hover -->
+  <rect id="minimized-hover-topleft" x="64" y="60" width="4" height="4" fill="none"/>
+  <rect id="minimized-hover-top" x="68" y="60" width="43" height="4" fill="none"/>
+  <rect id="minimized-hover-topright" x="111" y="60" width="4" height="4" fill="none"/>
+  <rect id="minimized-hover-left" x="64" y="64" width="4" height="36" fill="none"/>
+  <rect id="minimized-hover-center" x="68" y="64" width="43" height="36" fill="none"/>
+  <rect id="minimized-hover-right" x="111" y="64" width="4" height="36" fill="none"/>
+  <rect id="minimized-hover-bottomleft" x="64" y="100" width="4" height="8" fill="none"/>
+  <g id="minimized-hover-bottom">
+    <rect x="68" y="100" width="43" height="8" fill="none"/>
+    <circle cx="89.5" cy="104" r="2.5" class="ColorScheme-Text" fill="currentColor" opacity="0.85"/>
+  </g>
+  <rect id="minimized-hover-bottomright" x="111" y="100" width="4" height="8" fill="none"/>
+  <rect id="minimized-hover-hint-top-margin" x="74" y="72" width="4" height="4" fill="none"/>
+  <rect id="minimized-hover-hint-bottom-margin" x="80" y="72" width="4" height="4" fill="none"/>
+  <rect id="minimized-hover-hint-left-margin" x="86" y="72" width="4" height="4" fill="none"/>
+  <rect id="minimized-hover-hint-right-margin" x="92" y="72" width="4" height="4" fill="none"/>
+  <!-- focus-hover -->
+  <rect id="focus-hover-topleft" x="124" y="60" width="4" height="4" fill="none"/>
+  <rect id="focus-hover-top" x="128" y="60" width="43" height="4" fill="none"/>
+  <rect id="focus-hover-topright" x="171" y="60" width="4" height="4" fill="none"/>
+  <rect id="focus-hover-left" x="124" y="64" width="4" height="36" fill="none"/>
+  <rect id="focus-hover-center" x="128" y="64" width="43" height="36" fill="none"/>
+  <rect id="focus-hover-right" x="171" y="64" width="4" height="36" fill="none"/>
+  <rect id="focus-hover-bottomleft" x="124" y="100" width="4" height="8" fill="none"/>
+  <g id="focus-hover-bottom">
+    <rect x="128" y="100" width="43" height="8" fill="none"/>
+    <rect x="139.5" y="102" width="20" height="4" rx="2" fill="@ACCENT@"/>
+  </g>
+  <rect id="focus-hover-bottomright" x="171" y="100" width="4" height="8" fill="none"/>
+  <rect id="focus-hover-hint-top-margin" x="134" y="72" width="4" height="4" fill="none"/>
+  <rect id="focus-hover-hint-bottom-margin" x="140" y="72" width="4" height="4" fill="none"/>
+  <rect id="focus-hover-hint-left-margin" x="146" y="72" width="4" height="4" fill="none"/>
+  <rect id="focus-hover-hint-right-margin" x="152" y="72" width="4" height="4" fill="none"/>
+  <!-- attention-hover -->
+  <rect id="attention-hover-topleft" x="184" y="60" width="4" height="4" fill="none"/>
+  <rect id="attention-hover-top" x="188" y="60" width="43" height="4" fill="none"/>
+  <rect id="attention-hover-topright" x="231" y="60" width="4" height="4" fill="none"/>
+  <rect id="attention-hover-left" x="184" y="64" width="4" height="36" fill="none"/>
+  <rect id="attention-hover-center" x="188" y="64" width="43" height="36" fill="none"/>
+  <rect id="attention-hover-right" x="231" y="64" width="4" height="36" fill="none"/>
+  <rect id="attention-hover-bottomleft" x="184" y="100" width="4" height="8" fill="none"/>
+  <g id="attention-hover-bottom">
+    <rect x="188" y="100" width="43" height="8" fill="none"/>
+    <rect x="204.5" y="102" width="10" height="4" rx="2" class="ColorScheme-NeutralText" fill="currentColor" opacity="1"/>
+  </g>
+  <rect id="attention-hover-bottomright" x="231" y="100" width="4" height="8" fill="none"/>
+  <rect id="attention-hover-hint-top-margin" x="194" y="72" width="4" height="4" fill="none"/>
+  <rect id="attention-hover-hint-bottom-margin" x="200" y="72" width="4" height="4" fill="none"/>
+  <rect id="attention-hover-hint-left-margin" x="206" y="72" width="4" height="4" fill="none"/>
+  <rect id="attention-hover-hint-right-margin" x="212" y="72" width="4" height="4" fill="none"/>
+  <!-- hover -->
+  <rect id="hover-topleft" x="4" y="116" width="4" height="4" fill="none"/>
+  <rect id="hover-top" x="8" y="116" width="43" height="4" fill="none"/>
+  <rect id="hover-topright" x="51" y="116" width="4" height="4" fill="none"/>
+  <rect id="hover-left" x="4" y="120" width="4" height="36" fill="none"/>
+  <rect id="hover-center" x="8" y="120" width="43" height="36" fill="none"/>
+  <rect id="hover-right" x="51" y="120" width="4" height="36" fill="none"/>
+  <rect id="hover-bottomleft" x="4" y="156" width="4" height="8" fill="none"/>
+  <g id="hover-bottom">
+    <rect x="8" y="156" width="43" height="8" fill="none"/>
+    <circle cx="29.5" cy="160" r="2.5" class="ColorScheme-Text" fill="currentColor" opacity="1"/>
+  </g>
+  <rect id="hover-bottomright" x="51" y="156" width="4" height="8" fill="none"/>
+  <rect id="hover-hint-top-margin" x="14" y="128" width="4" height="4" fill="none"/>
+  <rect id="hover-hint-bottom-margin" x="20" y="128" width="4" height="4" fill="none"/>
+  <rect id="hover-hint-left-margin" x="26" y="128" width="4" height="4" fill="none"/>
+  <rect id="hover-hint-right-margin" x="32" y="128" width="4" height="4" fill="none"/>
+  <!-- launcher-hover -->
+  <rect id="launcher-hover-topleft" x="64" y="116" width="4" height="4" fill="none"/>
+  <rect id="launcher-hover-top" x="68" y="116" width="43" height="4" fill="none"/>
+  <rect id="launcher-hover-topright" x="111" y="116" width="4" height="4" fill="none"/>
+  <rect id="launcher-hover-left" x="64" y="120" width="4" height="36" fill="none"/>
+  <rect id="launcher-hover-center" x="68" y="120" width="43" height="36" fill="none"/>
+  <rect id="launcher-hover-right" x="111" y="120" width="4" height="36" fill="none"/>
+  <rect id="launcher-hover-bottomleft" x="64" y="156" width="4" height="8" fill="none"/>
+  <rect id="launcher-hover-bottom" x="68" y="156" width="43" height="8" fill="none"/>
+  <rect id="launcher-hover-bottomright" x="111" y="156" width="4" height="8" fill="none"/>
+  <rect id="launcher-hover-hint-top-margin" x="74" y="128" width="4" height="4" fill="none"/>
+  <rect id="launcher-hover-hint-bottom-margin" x="80" y="128" width="4" height="4" fill="none"/>
+  <rect id="launcher-hover-hint-left-margin" x="86" y="128" width="4" height="4" fill="none"/>
+  <rect id="launcher-hover-hint-right-margin" x="92" y="128" width="4" height="4" fill="none"/>
+  <!-- progress -->
+  <g id="progress-topleft"><rect x="124" y="116" width="4" height="4" fill="none"/><rect x="124" y="117" width="4" height="2" class="ColorScheme-PositiveText" fill="currentColor"/></g>
+  <g id="progress-top"><rect x="128" y="116" width="43" height="4" fill="none"/><rect x="128" y="117" width="43" height="2" class="ColorScheme-PositiveText" fill="currentColor"/></g>
+  <g id="progress-topright"><rect x="171" y="116" width="4" height="4" fill="none"/><rect x="171" y="117" width="4" height="2" class="ColorScheme-PositiveText" fill="currentColor"/></g>
+  <rect id="progress-left" x="124" y="120" width="4" height="36" fill="none"/>
+  <rect id="progress-center" x="128" y="120" width="43" height="36" fill="none"/>
+  <rect id="progress-right" x="171" y="120" width="4" height="36" fill="none"/>
+  <rect id="progress-bottomleft" x="124" y="156" width="4" height="8" fill="none"/>
+  <rect id="progress-bottom" x="128" y="156" width="43" height="8" fill="none"/>
+  <rect id="progress-bottomright" x="171" y="156" width="4" height="8" fill="none"/>
+  <rect id="progress-hint-top-margin" x="134" y="128" width="4" height="4" fill="none"/>
+  <rect id="progress-hint-bottom-margin" x="140" y="128" width="4" height="4" fill="none"/>
+  <rect id="progress-hint-left-margin" x="146" y="128" width="4" height="4" fill="none"/>
+  <rect id="progress-hint-right-margin" x="152" y="128" width="4" height="4" fill="none"/>
+  <g id="mist-group-normal">
+    <rect x="4" y="196" width="40" height="8" fill="none"/>
+    <circle cx="20.5" cy="200" r="2" class="ColorScheme-Text" fill="currentColor" opacity="0.82"/>
+    <circle cx="27.5" cy="200" r="2" class="ColorScheme-Text" fill="currentColor" opacity="0.82"/>
+  </g>
+  <g id="mist-group-minimized">
+    <rect x="64" y="196" width="40" height="8" fill="none"/>
+    <circle cx="80.5" cy="200" r="2" class="ColorScheme-Text" fill="currentColor" opacity="0.48"/>
+    <circle cx="87.5" cy="200" r="2" class="ColorScheme-Text" fill="currentColor" opacity="0.48"/>
+  </g>
+  <g id="mist-group-focus">
+    <rect x="124" y="196" width="40" height="8" fill="none"/>
+    <rect x="136" y="198.5" width="16" height="3" rx="1.5" fill="@ACCENT@"/>
+  </g>
+  <g id="mist-group-attention">
+    <rect x="184" y="196" width="40" height="8" fill="none"/>
+    <rect x="197" y="198" width="7" height="4" rx="2" class="ColorScheme-NeutralText" fill="currentColor"/>
+    <circle cx="209" cy="200" r="2" class="ColorScheme-Text" fill="currentColor" opacity="0.82"/>
+  </g>
+  <g id="mist-group-normal-hover">
+    <rect x="4" y="208" width="40" height="8" fill="none"/>
+    <circle cx="20" cy="212" r="2.5" class="ColorScheme-Text" fill="currentColor" opacity="1"/>
+    <circle cx="28" cy="212" r="2.5" class="ColorScheme-Text" fill="currentColor" opacity="1"/>
+  </g>
+  <g id="mist-group-minimized-hover">
+    <rect x="64" y="208" width="40" height="8" fill="none"/>
+    <circle cx="80" cy="212" r="2.5" class="ColorScheme-Text" fill="currentColor" opacity="0.85"/>
+    <circle cx="88" cy="212" r="2.5" class="ColorScheme-Text" fill="currentColor" opacity="0.85"/>
+  </g>
+  <g id="mist-group-focus-hover">
+    <rect x="124" y="208" width="40" height="8" fill="none"/>
+    <rect x="134" y="210" width="20" height="4" rx="2" fill="@ACCENT@"/>
+  </g>
+  <g id="mist-group-attention-hover">
+    <rect x="184" y="208" width="40" height="8" fill="none"/>
+    <rect x="195" y="210" width="10" height="4" rx="2" class="ColorScheme-NeutralText" fill="currentColor"/>
+    <circle cx="210.5" cy="212" r="2.5" class="ColorScheme-Text" fill="currentColor" opacity="1"/>
+  </g>
+  <g id="group-expander-bottom">
+    <rect x="4" y="180" width="40" height="8" fill="none"/>
+    <circle cx="38" cy="184" r="2" class="ColorScheme-Text" fill="currentColor" opacity="0.82"/>
+  </g>
+  <g id="group-expander-top">
+    <rect x="64" y="180" width="10" height="8" fill="none"/>
+    <path d="M 66.75 184 h 4.5 M 69 181.75 v 4.5" fill="none" class="ColorScheme-Text" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".85"/>
+  </g>
+  <g id="group-expander-left">
+    <rect x="124" y="180" width="10" height="8" fill="none"/>
+    <path d="M 126.75 184 h 4.5 M 129 181.75 v 4.5" fill="none" class="ColorScheme-Text" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".85"/>
+  </g>
+  <g id="group-expander-right">
+    <rect x="184" y="180" width="10" height="8" fill="none"/>
+    <path d="M 186.75 184 h 4.5 M 189 181.75 v 4.5" fill="none" class="ColorScheme-Text" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".85"/>
+  </g>
+</svg>

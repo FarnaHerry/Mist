@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import "Mist.js" as Mist
 import org.kde.plasma.core as Core
 
 Core.Dialog {
@@ -29,7 +30,7 @@ Core.Dialog {
                 textFormat: Text.PlainText
                 horizontalAlignment: Text.AlignHCenter
                 elide: Text.ElideRight
-                color: tip.night ? "#f5f8ff" : "#142a46"
+                color: tip.night ? "#f5f8ff" : Mist.textLight
                 font { pixelSize: 14; weight: Font.DemiBold }
             }
         }

@@ -9,6 +9,11 @@ Item {
     id: root
     readonly property var factory: Notifications.Globals.popupInstantiator ?? null
 
+    KSvg.Svg {
+        id: glass
+        imagePath: "dialogs/mist-notification"
+    }
+
     function background(popup) {
         for (const item of popup?.contentItem?.children ?? []) {
             for (const part of item.children) {
@@ -21,17 +26,20 @@ Item {
     }
 
     function update(popup, enable) {
+        if (enable && !glass.hasElement("center")) return
         const frame = background(popup)
         if (frame) frame.imagePath = enable ? "dialogs/mist-notification" : "dialogs/background"
     }
     function updateAll(enable) {
-        for (let i = 0; i < (factory?.count ?? 0); ++i)
+        if (typeof factory?.objectAt !== "function") return
+        for (let i = 0; i < factory.count; ++i)
             update(factory.objectAt(i), enable)
     }
     Component.onCompleted: updateAll(true)
     Component.onDestruction: updateAll(false)
     Connections {
         target: root.factory
+        ignoreUnknownSignals: true
         function onObjectAdded(index, object) { Qt.callLater(root.update, object, true) }
     }
 }

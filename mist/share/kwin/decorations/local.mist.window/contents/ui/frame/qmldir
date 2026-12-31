@@ -1,0 +1,2 @@
+module Mist.WindowDecoration
+plugin mistcorners

@@ -3,4 +3,4 @@ Description=Apply Mist application palettes for newly opened windows
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/python3 "@DATA@/mist/dolphin.py" --notify
+ExecStart=/usr/bin/python3 -B "@DATA@/mist/dolphin.py" --notify

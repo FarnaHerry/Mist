@@ -40,7 +40,14 @@ h1{font:500 clamp(84px,9.6vw,156px)/1.13 Georgia,"Noto Serif CJK SC","Songti SC"
 .modes button{padding:8px 17px;font-size:14px;gap:7px;font-weight:500}
 .down{display:grid;place-items:center;width:40px;height:32px;color:#fff}
 .inside{width:min(90%,1050px);margin:auto}
-#preview{padding:96px 0 74px}
+.settings{display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:5%;padding:88px 0 74px;border-bottom:1px solid var(--edge)}
+.settings img{width:100%;height:auto;display:block}
+.settings p{margin:18px 0;color:var(--muted)}
+.settings .version{font-size:13px;letter-spacing:.12em;font-weight:600;margin-top:0}
+.settings .version,.settings a{color:var(--accent)}
+.settings a:hover{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:900px){.settings{grid-template-columns:1fr;gap:28px;padding:54px 0 40px}nav{gap:20px}}
+#preview{padding:80px 0 74px}
 .row{justify-content:space-between}
 h2{font-size:clamp(28px,4vw,43px);line-height:1.25;font-weight:550;letter-spacing:-.025em}
 .views{gap:7px;flex-wrap:wrap;padding:32px 0 20px}

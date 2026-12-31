@@ -14,16 +14,32 @@
 
 从 0.1.0 升级后，在「全局主题」中重新应用雾璃的外观并勾选「鼠标指针」，无需重建桌面布局。[在线试用](https://farnaherry.github.io/Mist/#ice) · [构建与校验](cursors/README.md)
 
+## 雾璃设置中心
+
+安装后在应用菜单打开「雾璃设置中心」，或执行 `~/.local/bin/mist-style-preview --settings`。在左侧预览，在右侧用滑块或数字框调整。切换月夜和晨光会分别保留两份草稿。按 Esc 取消，点「应用」一起保存。「恢复雾璃默认值」需要再次应用，保留 KWin 全局模糊强度和实验状态。
+
+| 调整项 | 作用范围与生效时机 |
+| --- | --- |
+| 面板与弹窗、通知 | 顶栏、Dock、普通弹窗与 KRunner 共用背景，通知单独调整。更新对应 SVG 后重新登录 |
+| 应用窗口、菜单、系统设置、KCalc | 只调整样式接管的背景。菜单包括 Konsole 标签搜索框。重开进程生效 |
+| Konsole | 更新 Mist 配色的不透明度及工具栏、标签栏背景，保留个人 profile。重开终端进程生效 |
+| 圆角与动效 | 两种模式共用。Plasma 圆角重新登录生效，Qt 菜单圆角与悬停时长重开应用生效。0% 关闭悬停过渡 |
+| KWin 全局模糊 | 手动修改并应用后请求重载内置模糊，影响所有主题。保留特效开关和噪点设置。预览为近似效果 |
+
+[设置后端](preferences.py) 只在 `$XDG_CONFIG_HOME/mistrc` 的 `[Mist]` 组保存偏离默认值的整数。安装与校验在临时副本上叠加这些值，卸载保留个人覆盖。应用前检查配置是否过期和待替换的材质是否匹配，校验暂存内容，再逐文件替换。备份位于 `$XDG_DATA_HOME/mist-backups/settings-*/`，其中 `_config/` 与 `data/` 分别对应配置和数据目录。
+
+「实验」页分开列出受管启动项和进程实际加载的插件。关闭操作单独确认并立即执行。关闭受管启动项后重开应用。已有的 Wayland 实验副本需单独重新构建才能读取新覆盖。恢复 KWin 内置模糊只影响当前会话，保留自动启动设置。
+
 ## 浅色和深色
 
-打开系统设置中的「全局主题」，选择「雾璃（浅色）」或「雾璃（深色）」。夜灯单独控制屏幕色温。
+打开系统设置中的「全局主题」，选择「Mist Light」或「Mist Dark」。夜灯单独控制屏幕色温。
 
 - 日常切换明暗时，只应用「外观」，保留当前面板、固定应用和个人设置。
 - 首次使用或从其他桌面恢复时，同时勾选「桌面布局」。KDE 会重建面板和桌面部件，加载 雾璃 的三段顶栏和居中 Dock。重建后的任务栏采用系统默认固定应用，手动添加的部件和固定应用可能需要重新添加。
 
 默认使用标准蓝色 [Tela 图标](https://github.com/vinceliuice/Tela-icon-theme)。浅色版使用 `Tela-light`，深色版使用 `Tela-dark`。仅更新安装文件会保留当前图标选择。应用雾璃「外观」并勾选「图标」后即可使用默认图标。写死图标路径的应用可能保留自己的图标。
 
-两套主题都用自制的「雾璃」KWin 窗口装饰。标题居中，顶角半径 12 像素，按钮沿用系统设定的顺序。若逐项选择外观组件，请勾选「窗口装饰」。应用自行绘制的标题栏由应用控制。
+两套主题都用自制的「雾璃」KWin 窗口装饰。标题栏背景透明度为深色 36%、浅色 28%。标题居中，顶角半径 11 个逻辑像素，最大化时为 0，按钮沿用系统设定的顺序。若逐项选择外观组件，请勾选「窗口装饰」。应用自行绘制的标题栏由应用控制。
 
 两套主题都默认使用「冰璃 · Mist Ice」指针，保留个人设置的指针尺寸。若逐项选择外观组件，请勾选「鼠标指针」。冰璃随雾璃离线安装，同时提供 Plasma 矢量指针和 Xcursor 位图。仅安装文件不会切换当前指针。
 
@@ -35,14 +51,20 @@
 
 | 全局主题 | Plasma 样式 | 应用配色 | 面板不透明度 | 弹窗不透明度 |
 | --- | --- | --- | --- | --- |
-| 雾璃（浅色） | mist-glass-light | Breeze Light | 64% | 64% |
-| 雾璃（深色） | mist-glass | Breeze Dark | 38% | 38% |
+| Mist Light | mist-glass-light | Breeze Light | 59% | 59% |
+| Mist Dark | mist-glass | Breeze Dark | 33% | 33% |
 
-两套桌面布局都将 KWin 全局背景模糊设为 **6/15**，适用于所有请求背景模糊的窗口。顶栏加载后通知 KWin 重新读取强度。应用布局不会改动噪点、饱和度和模糊开关。仅切换「外观」时，Plasma 保留用户当前的全局模糊强度。手动调整过强度后，运行 `python3 check_appearance.py --refresh` 可连同其他雾璃外观默认值一起恢复，不重建面板。
+两套桌面布局都将 KWin 全局背景模糊设为 **6/15**，适用于所有请求背景模糊的窗口。顶栏加载后通知 KWin 重新读取强度。饱和度和模糊开关保持原值。仅切换「外观」时，Plasma 保留用户当前的全局模糊强度。手动调整过强度后，运行 `python3 check_appearance.py --refresh` 可连同其他雾璃外观默认值一起恢复，不重建面板。
+
+雾璃深浅色主题默认关闭模糊后的噪点叠加。KWin 6.8.4 可以因此少做一次纹理混合，透明度和模糊范围保持不变。平滑渐变可能更容易出现色带。如需恢复颗粒感，可在 KWin 模糊效果设置中把噪点强度调回 5。该设置作用于整个桌面的模糊效果。
+
+`mist-session` 只在 `kdedefaults/kwinrc` 中补充缺失的 `[Effect-blur]` 噪点默认值。个人 `kwinrc` 中的 `NoiseStrength` 优先。切换到其他主题或卸载时，雾璃只清理自己写入且未被更改的值。
 
 浅色使用深蓝强调色和白色按钮文字，深色使用浅蓝强调色和深色按钮文字。默认壁纸 「雾璃 · 松屿」 以松岛海景为主题，浅色为晨光，深色为月夜。两张原图均为 1536 × 1024。旧版 「雾璃 · 雾岚」 同样保留。要让壁纸跟随明暗模式，请在桌面壁纸设置中选择整组壁纸，单独打开 PNG 文件会固定为该图片。
 
-命令行也可以切换。浅色使用 `plasma-apply-lookandfeel -k -a local.mist.light`，深色使用 `plasma-apply-lookandfeel -k -a local.mist.glass`。这些命令保留现有的自动切换设置。安装程序不会修改系统的日夜计划或默认明暗主题配对。
+在本目录运行 `python3 switch.py light`、`python3 switch.py dark` 或 `python3 switch.py breeze` 可只切换外观。旧命令 `switch.py mist` 和 `switch.py yanmo` 也默认只切外观。只有明确要在 Mist 与 Yanmo 之间迁移原有面板部件、托盘偏好、启动器和壁纸时才加 `--migrate-panels`。要重建面板，请在系统设置中明确勾选「桌面和窗口布局」。
+
+也可以直接使用 Plasma 命令。浅色使用 `plasma-apply-lookandfeel -k -a local.mist.light`，深色使用 `plasma-apply-lookandfeel -k -a local.mist.glass`。这些命令保留现有的自动切换设置。安装程序不会修改系统的日夜计划或默认明暗主题配对。
 
 ## 系统界面
 
@@ -75,7 +97,7 @@
 
 顶栏默认使用 Plasma 的“避让窗口”。桌面空闲时三段都显示，窗口碰到哪段就隐藏哪段。最大化或全屏时三段都隐藏。把指针推到屏幕顶部对应的位置即可单独唤出一段，移开后收起。
 
-按 Alt + 空格或 Alt + F2 打开原生 KRunner。搜索胶囊沿用顶栏的背景透明度，深色 62%，浅色 36%。Wayland 顶部模式下，搜索胶囊与屏幕上沿之间留出 8 个逻辑像素，和顶栏对齐。背景和模糊遮罩一起下移，保留屏幕上沿的鼠标响应区域。外框圆角半径为 25 像素，内部输入框和清除按钮沿用 KDE 原生样式。点击时钟打开 KDE 日历。选择 KRunner 的自由浮动模式时，保留 KDE 的窗口位置。
+按 Alt + 空格或 Alt + F2 打开原生 KRunner。搜索胶囊沿用顶栏的背景透明度，深色 67%，浅色 41%。Wayland 顶部模式下，搜索胶囊与屏幕上沿之间留出 8 个逻辑像素，和顶栏对齐。背景和模糊遮罩一起下移，保留屏幕上沿的鼠标响应区域。外框圆角半径为 25 像素，内部输入框和清除按钮沿用 KDE 原生样式。点击时钟打开 KDE 日历。选择 KRunner 的自由浮动模式时，保留 KDE 的窗口位置。
 
 顶部搜索框显示时，雾璃会暂时隐藏居中时钟。右侧托盘过宽时，靠近搜索框的几个图标会临时收起，其余图标保持原位。按 Ctrl + Meta + ← / → 切换虚拟桌面时，时钟和托盘的模糊背景也会避开搜索框。按 Esc 关闭搜索后，时钟和托盘恢复原状。自由浮动模式不触发避让。
 
@@ -96,29 +118,26 @@ FrameSvg 定义圆角、细边和模糊区域，由 KWin 的模糊效果处理�
 
 ## 安装与切换
 
-在此目录执行以下命令，安装并校验当前用户的 10 个 Plasma 组件、KWin 窗口装饰、Alt+Tab 切换器、虚拟桌面脚本、会话图标和同步工具、Kvantum 应用样式、Konsole 配色和切换工具、Tela、冰璃指针、启动器图标、两组明暗壁纸包和 KRunner 样式。使用过「Mist · 时钟搜索」试验版时，先在编辑模式下移除该部件，让 Alt + 空格回到 KRunner。
+首次安装需要 Python 3.12+、Bash、Qt 6 的 `qtpaths6` 或 `qtpaths-qt6`、KDE 6 命令行工具、CMake 3.20+、C++20 编译器以及 Qt 6 Widgets/QML、KDecoration3 6.8+ 和 KF6 CoreAddons、WindowSystem 开发包。Fedora 可安装 `cmake gcc-c++ make qt6-qtbase-devel qt6-qtdeclarative-devel kdecoration-devel kf6-kcoreaddons-devel kf6-kwindowsystem-devel`。在本目录以普通用户运行。
 
 ```sh
 python3 install.py
 python3 install.py --check
 ```
 
-在使用 systemd 的 Plasma 会话中执行以下命令，让注销界面的图标和配色随主题启停。该路径单元和应用玻璃样式相互独立。切换到没有定义 Alt+Tab 样式的其他主题时，脚本仅清除雾璃在 kdedefaults 中留下的默认项，保留个人配置。
+安装器在临时目录构建并验证 Mist 样式，再安装桌面主题、Qt 插件和预览程序。登录脚本在保留现有路径的前提下加入插件目录。首次安装后注销再登录，再在系统设置中选择浅色或深色雾璃。仅勾选「外观」可保留布局。若已使用雾璃，升级时会更新主题的默认样式，并撤销早期试用版单独写入的 Mist 选择。
+
+可选的 [Wayland 缓冲复用插件](experiments/wayland-resize/README.md) 使用 Qt 6.12.1 私有接口。验证通过后可为当前用户的 Dolphin、Ark 和 KCalc 单独启用，卸载主题时会撤销受管理的启动项。
+
+已有的 `MistGlassDark.profile` 与 `MistGlassLight.profile` 只管理 `[Appearance]` 下的 `ColorScheme`。新建配置时才提供默认名称和父配置。命令、字体、启动目录、其他自建配置方案和个人默认选择均保留。两份同名 `.colorscheme` 仅更新模板列出的配色、描述、模糊和不透明度等键。`--check` 只核对这些受管字段。遇到重复键等无法安全合并的内容时会停止安装。卸载时，若同一明暗模式的配置和配色有任一文件被修改，保留这组文件并备份。可以从 `mist-backups/<时间>/konsole/` 找回更新前的版本。
+
+安装器核对源码、生成头文件、编译选项、Qt、KF6 与 KDecoration3 运行库版本以及已安装文件摘要。匹配时通过离屏预览再复用，重新编译或试加载失败时保留原有插件。更新开发环境后可用 `python3 install.py --rebuild` 重新编译。校验和卸载不需要编译器。以下命令会停用同步、移除主题、插件和登录脚本，并把旧文件移入用户数据目录下的 `mist-backups/`。
 
 ```sh
-systemctl --user daemon-reload
-systemctl --user enable --now mist-session.path
-systemctl --user start mist-session.service
-```
-
-升级后重新应用雾璃的「外观」即可更新已安装的启动画面和窗口切换器。使用个人布局时请保留「桌面布局」未勾选。要移除主题，先切换到另一个全局主题，停用已启用的应用玻璃样式，再执行以下命令。
-
-```sh
-systemctl --user disable --now mist-session.path
-python3 share/mist/session.py --remove --notify
 python3 install.py --remove
-systemctl --user daemon-reload
 ```
+
+卸载时若仍在使用雾璃，默认外观会回到对应的 Breeze。安装和卸载都保留面板布局。使用雾璃专属部件时，建议卸载前备份布局并换用其他布局。重新登录后，正在运行的桌面组件才会全部更新。
 
 安装程序从 `vendor/MistIce.tar.xz` 部署冰璃，在需要时创建 `~/.icons/MistIce` 兼容链接。卸载时，冰璃和其他雾璃组件会移到备份目录，兼容链接会移除。
 
@@ -140,36 +159,22 @@ Plasma 升级后若搜索框显示异常，可重新运行安装命令生成与�
 
 ## 应用和通知的玻璃背景
 
-在 Fedora 上需要 Qt 6 版 Kvantum（软件包 `kvantum`）和已开启的 KWin 背景模糊。全局应用样式仍为 Breeze。下表是背景的透明度，数值越大越透。其他控件可能叠加底色。点击百分比查看独立 Plasma 会话的实测截图。
+深浅主题默认使用原生 Mist Qt 6 样式。玻璃效果需要开启 KWin 背景模糊。下表为背景透明度，数值越大越透。控件可叠加自己的底色。表中链接为之前的布局截图。
 
 | 区域 | 深色 | 浅色 |
 | --- | --- | --- |
-| Konsole 终端区 | [40%](previews/apps/darkterminal.webp) | [28%](previews/apps/lightterminal.webp) |
-| 桌面和已适配应用的 Qt 右键菜单 | [38%](previews/apps/darkmenus.webp) | [26%](previews/apps/lightmenus.webp) |
-| 系统设置主内容区（约） | [35%](previews/apps/darksettings.webp) | [25%](previews/apps/lightsettings.webp) |
-| KDE 门户文件选择器、KDialog | [39%](previews/apps/darkportal.webp) | [28%](previews/apps/lightportal.webp) |
-| Ark 文件列表和侧栏 | [39%](previews/apps/darkark.webp) | [28%](previews/apps/lightark.webp) |
-| KCalc 按键区底色 | [45%](previews/apps/darkcalc.webp) | [32%](previews/apps/lightcalc.webp) |
-| Plasma 通知横幅 | [50%](previews/apps/darkmenus.webp) | [32%](previews/apps/lightmenus.webp) |
+| Konsole 终端区、工具栏和标签栏 | [45%](previews/apps/darkterminal.webp) | [33%](previews/apps/lightterminal.webp) |
+| Konsole 设置和配置方案编辑窗口 | 44% | 33% |
+| 桌面和已适配应用的 Qt 右键菜单 | [43%](previews/apps/darkmenus.webp) | [31%](previews/apps/lightmenus.webp) |
+| 系统设置主内容区（约） | [40%](previews/apps/darksettings.webp) | [30%](previews/apps/lightsettings.webp) |
+| KDE 门户文件选择器、KDialog | [44%](previews/apps/darkportal.webp) | [33%](previews/apps/lightportal.webp) |
+| Ark 文件列表和侧栏 | [44%](previews/apps/darkark.webp) | [33%](previews/apps/lightark.webp) |
+| KCalc 按键区底色 | [50%](previews/apps/darkcalc.webp) | [37%](previews/apps/lightcalc.webp) |
+| Plasma 通知横幅 | [55%](previews/apps/darkmenus.webp) | [37%](previews/apps/lightmenus.webp) |
 
 系统设置的导航栏会在浅色底层上绘制，因此加了较实的底色以保留文字对比度。部分设置模块有自己的背景。应用自行绘制的菜单、内嵌文件选择器和非 KDE 门户不在本次适配范围内。通知横幅由雾璃右侧面板组件单独更换背景，保留托盘原有样式，依赖 Plasma 6.8 的通知接口。桌面外壳重载后生效。
 
-执行上面的安装命令后，在 Plasma 的 systemd 用户会话中启用以下路径单元。它在登录和全局主题变化时运行一次同步脚本。
-
-```sh
-systemctl --user daemon-reload
-systemctl --user enable --now mist-dolphin.path
-systemctl --user start mist-dolphin.service
-```
-
-为了兼容旧版，应用同步仍沿用 `mist-dolphin.path` 和 `share/mist/dolphin.py`。它在 `kdedefaults` 设置各程序的默认值，并在 Kvantum 的 Applications 组分配 MistGlass、MistFiles、MistCalc、MistMenus。切到其他全局主题会撤销雾璃管理的设置。原有的 Kvantum 全局主题、个人应用配置和 Konsole 自定义配置方案保留。已有同名应用分配时会报告冲突。正在运行的应用可能保留旧配色，重开后生效。显式指定了其他配置方案的 Konsole 会话可选择 MistGlassDark 或 MistGlassLight。
-
-如要单独停用，或准备运行 `python3 install.py --remove`，先在本目录执行以下命令。
-
-```sh
-systemctl --user disable --now mist-dolphin.path
-python3 share/mist/dolphin.py --remove --notify
-```
+安装器会配置 `mist-dolphin.path` 和 `mist-session.path`。登录或切换主题时，前者同步 Konsole 配色与系统设置的背景，并在写入后通知已打开的系统设置重新读取配色。后者同步注销界面。两者均由 systemd 用户会话触发。其他应用继承全局 Qt 样式。升级时只迁移旧版生成的应用配置、对应的 Kvantum 分配和可识别的旧主题文件，保留个人规则及其他主题。
 
 ## 调整与测试
 
@@ -177,12 +182,31 @@ python3 share/mist/dolphin.py --remove --notify
 
 如果从其他主题切回后仍看到旧图标，在本机的 Plasma systemd 用户会话下可运行 `python3 check_appearance.py --refresh`。它会重新应用当前 雾璃 的外观默认值，覆盖该主题管理的个人外观选项，然后重载 Plasma 桌面外壳。面板会短暂消失，布局、固定应用和日夜计划保留。个别应用自行缓存的图标可能需要重开应用后更新。
 
-修改 frames.py 后执行 `python3 frames.py` 重新生成面板与弹窗 SVG。修改 glass.py 后执行 `python3 glass.py` 重新生成深浅两套应用样式和终端配色，修改启动画面模板、会话图标或进度条后执行 `python3 system_assets.py`。重新生成后运行安装命令。交互测试依赖 PySide6。
+在 [theme/defaults.toml](theme/defaults.toml) 调整深浅两套材质。先用 `out=$(mktemp -d)` 创建临时目录，运行 `python3 theme/generate.py --target desktop --out "$out"` 查看生成结果，再用 `python3 theme/generate.py --target desktop` 更新仓库中的桌面资源。添加 `--check` 只读校验。个人配置合并发生在安装阶段，生成器只处理仓库模板。
+
+| 参数 | 影响范围 |
+| --- | --- |
+| `terminal` | Konsole 配色、工具栏与标签栏 |
+| `qt_menu` | Qt 菜单、Konsole 标签搜索及其滚动条。提示气泡沿用原不透明度 |
+| `window`、`settings`、`calculator` | 通用应用背景、系统设置底层、KCalc。控件的 `mistOpacity` 覆盖默认值 |
+| `decoration` | 原生和旧 QML 标题栏、圆角与遮罩。32 像素遮罩需留出中心，半径取 1 到 15 |
+| `plasma`、`notification` | 顶栏、Dock、普通弹窗和 KRunner 共用材质。通知独立，opaque 变体共用 `opaque_opacity` |
+| `selection` | 顶栏与 Dock 的选中标记、原生任务图形，浅色同时用于工作区按钮 |
+| `fcitx` | 单独执行 `python3 theme/generate.py --target fcitx` 更新配套包的两份 `glass.svg` |
+
+Dock 任务跟踪与工作区、窗口切换器的选中标记在 [theme/qml/](theme/qml/) 维护。[components.py](theme/components.py) 把组件和常量输出到各包的 `contents/ui`。修改共享源、[任务图形模板](theme/tasks.svg.in) 或选中色后运行 `python3 theme/generate.py --target desktop`。更新后重新登录即可加载新组件，不需要重建面板。
+
+单独更新 Plasma 背景可运行 `python3 frames.py`，更新 Qt 样式头文件和 Konsole 配色可运行 `python3 glass.py`。修改启动画面模板、会话图标或进度条后执行 `python3 system_assets.py`。交互测试依赖 PySide6。
 
 ```sh
+python3 tests/test_preferences.py
+python3 tests/test_theme.py
+python3 tests/test_components.py
 python3 tests/test_hover.py
 python3 tests/test_indicator.py
 python3 tests/test_panel_indicator.py
 python3 tests/test_dolphin.py
 python3 tests/test_session.py
+python3 tests/test_switch.py
+python3 tests/test_install.py
 ```

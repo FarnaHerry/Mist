@@ -1,0 +1,7 @@
+[Misc]
+Name=Mist
+Name[zh_CN]=雾璃 · Mist
+Comment=Rounded Qt Widgets and frosted surfaces for Mist
+Comment[zh_CN]=雾璃圆角控件与磨砂玻璃样式
+[KDE]
+WidgetStyle=Mist

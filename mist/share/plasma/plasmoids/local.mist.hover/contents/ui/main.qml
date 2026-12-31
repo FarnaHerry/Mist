@@ -11,44 +11,24 @@ PlasmoidItem {
     preferredRepresentation: fullRepresentation
     fullRepresentation: K.Icon { source: "draw-brush-symbolic" }
     SystemPalette { id: colors }
-    readonly property Item panel: {
-        for (let item = parent; item; item = item.parent)
-            if (item instanceof ContainmentItem) return item
-        return null
-    }
-    readonly property bool activeDock: !!panel && !panel.loading
-        && Plasmoid.location === Core.Types.BottomEdge
-        && Plasmoid.containment?.applets.find(a => a.pluginName === Plasmoid.pluginName)?.id === Plasmoid.id
-    readonly property var buttons: {
-        if (!activeDock) return []
-        const items = []
-        for (const applet of Plasmoid.containment.applets) {
-            const host = panel.itemFor(applet)
-            if (applet.pluginName === "org.kde.plasma.icontasks") {
-                const list = host?.taskList
-                if (!list) continue
-                for (const task of list.children)
-                    if (task?.tasksRoot && !task.inPopup) items.push(task)
-            } else if (applet.pluginName === "org.kde.plasma.trash") {
-                if (host?.fullRepresentationItem) items.push(host.fullRepresentationItem)
+    DockTasks {
+        id: tracked
+        panel: {
+            if (Plasmoid.location !== Core.Types.BottomEdge) return null
+            for (let item = root.parent; item; item = item.parent) {
+                if (item instanceof ContainmentItem) return item
             }
+            return null
         }
-        return items
-    }
-
-    // 保持现有代理，避免增减窗口时中断悬停，或把旧变换留在任务上。
-    ListModel { id: tracked }
-    onButtonsChanged: {
-        const pending = new Set(buttons)
-        for (let i = tracked.count - 1; i >= 0; --i)
-            if (!pending.delete(tracked.get(i).button)) tracked.remove(i)
-        for (const button of pending) tracked.append({button})
+        applets: Plasmoid.containment?.applets ?? []
+        owner: Plasmoid
+        includeTrash: true
     }
     Instantiator {
         model: tracked
         delegate: HoverEffect {
             id: effect
-            enabled: root.activeDock && Plasmoid.containment?.corona?.editMode === false
+            enabled: !!icon && !!scaleTarget && Plasmoid.containment?.corona?.editMode === false
             night: colors.window.hslLightness < 0.5
             readonly property bool task: !!button?.tasksRoot
             readonly property Item area: task ? button :
@@ -69,24 +49,18 @@ PlasmoidItem {
             Binding {
                 target: effect.area
                 property: "active"
-                when: effect.enabled && !!effect.area && effect.replaceTip
+                when: effect.enabled && !!effect.area && "active" in effect.area
+                    && effect.replaceTip && !!effect.title && !effect.dragging
                 value: false
             }
-            property bool keyboard: false
-            Connections {
-                target: effect.button
-                function onActiveFocusChanged() {
-                    effect.keyboard = !!effect.button?.activeFocus && !effect.underPointer
-                }
-            }
-            onUnderPointerChanged: if (underPointer) keyboard = false
-            hovered: underPointer || keyboard
+            hovered: underPointer
             dragging: !!button?.tasksRoot?.dragSource
             readonly property string title: task ? (button?.appName || button?.model?.display || "")
                                                  : (area?.mainText || "回收站")
             property bool nativeTip: false
             Connections {
                 target: effect.area
+                ignoreUnknownSignals: true
                 function onToolTipVisibleChanged(shown) { effect.nativeTip = shown }
             }
             // 有窗口的应用在原生预览出现时收起名称标签。

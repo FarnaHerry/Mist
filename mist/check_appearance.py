@@ -4,6 +4,7 @@ import argparse
 from configparser import ConfigParser
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import time
 
@@ -29,6 +30,29 @@ def defaults(theme):
     expected.optionxform = str
     expected.read_string(source.read_text())
     return expected
+
+
+def session_environment():
+    """Do not propagate a test runner's C locale into the graphical session."""
+    env = os.environ.copy()
+    if env.get("LC_ALL", "").lower() not in ("c", "c.utf8", "c.utf-8", "posix"):
+        return env
+    env.pop("LC_ALL")
+    # The systemd user manager inherits the KDE session's regional settings.
+    if env.get("DBUS_SESSION_BUS_ADDRESS") and shutil.which("systemctl"):
+        result = subprocess.run(["systemctl", "--user", "show-environment"], capture_output=True,
+                                check=False, text=True)
+        if result.returncode == 0:
+            for entry in result.stdout.splitlines():
+                key, sep, value = entry.partition("=")
+                if sep and key != "LC_ALL" and (key in ("LANG", "LANGUAGE") or key.startswith("LC_")):
+                    env[key] = value
+    return env
+
+
+def apply_appearance(theme):
+    subprocess.run(["plasma-apply-lookandfeel", "-k", "-a", theme],
+                   env=session_environment(), check=True)
 
 
 def apply_blur(theme):
@@ -77,7 +101,7 @@ def main():
         subprocess.run(["python3", str(ROOT / "install.py"), "--check"], check=True)
         if active() != theme:
             raise SystemExit("当前主题已更改，已停止刷新。")
-        subprocess.run(["plasma-apply-lookandfeel", "-k", "-a", theme], check=True)
+        apply_appearance(theme)
         time.sleep(1)
         if active() == theme:
             apply_blur(theme)

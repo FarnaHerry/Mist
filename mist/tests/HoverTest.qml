@@ -15,10 +15,12 @@ Item {
     property alias containerScale: box.scale
     property alias iconY: art.y
     property int clicked: 0
+    Item { focus: true; activeFocusOnTab: true }
     MouseArea {
         id: hitBox
         x: 10; y: 16
         width: 76; height: 68
+        activeFocusOnTab: true
         hoverEnabled: true
         onClicked: root.clicked++
         Item {

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Mist Settings
+Name[zh_CN]=雾璃设置中心
+Comment=Preview and adjust Mist materials, corners and motion
+Comment[zh_CN]=预览和调整雾璃材质、圆角与动效
+Icon=mist-launcher-symbolic
+Exec=mist-style-preview --settings
+Terminal=false
+Categories=Qt;KDE;Settings;DesktopSettings;
+StartupNotify=true

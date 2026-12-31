@@ -1,7 +1,7 @@
 import QtQuick
+import "MistDecoration.js" as Material
 import org.kde.kwin.decoration
 import org.kde.kirigami as Kirigami
-import org.kde.ksvg 1.0 as KSvg
 
 Decoration {
     id: root
@@ -14,12 +14,28 @@ Decoration {
     readonly property int inset: full ? 0 : 14
     readonly property int bar: Math.max(36, Math.ceil(metrics.height) + 10)
     FontMetrics { id: metrics; font: options.titleFont }
-    property alias decorationMask: maskItem.mask
+    property alias decorationMask: maskItem.region
     readonly property bool supportsMask: true
+
+    // Keep working as a plain Aurorae frame if the native helper is unavailable.
+    readonly property int corner: full ? 0 : Material.radius
+    readonly property bool shaped: shape.status === Loader.Ready
+    function syncShape() {
+        if (shaped && shape.item)
+            shape.item.apply(decoration, corner, edge, active)
+    }
+    onCornerChanged: syncShape()
+    onEdgeChanged: syncShape()
+    onActiveChanged: syncShape()
+    Loader {
+        id: shape
+        source: "Shape.qml"
+        onLoaded: root.syncShape()
+    }
 
     Component.onCompleted: {
         padding.setAllBorders(14)
-        borders.setAllBorders(1)
+        borders.setAllBorders(shaped ? 0 : 1)
         maximizedBorders.setAllBorders(0)
         extendedBorders.setAllBorders(5)
         borders.top = Qt.binding(() => bar)
@@ -31,21 +47,19 @@ Decoration {
         id: frame
         anchors.fill: parent
         anchors.margins: root.inset
-        KSvg.FrameSvgItem {
+        FrameMask {
             id: maskItem
-            anchors.fill: parent
-            anchors.margins: 1
-            imagePath: Qt.resolvedUrl("mask.svg").toString().replace(/^file:\/\//, "")
-            opacity: 0
+            helper: root.shaped ? shape.item : null
+            pixelRatio: decoration.client.scale
         }
         // Keep shadows outside the client area, including translucent windows.
         Repeater {
-            model: root.full ? 0 : 11
+            model: root.full || root.shaped ? 0 : 11
             Rectangle {
                 required property int index
                 anchors.fill: parent
                 anchors.margins: -index - 1
-                topLeftRadius: 13 + index
+                topLeftRadius: root.corner + 2 + index
                 topRightRadius: topLeftRadius
                 bottomLeftRadius: index + 1
                 bottomRightRadius: bottomLeftRadius
@@ -56,7 +70,8 @@ Decoration {
         }
         Rectangle {
             anchors.fill: parent
-            topLeftRadius: root.full ? 0 : 12
+            visible: !root.shaped
+            topLeftRadius: root.full ? 0 : root.corner + 1
             topRightRadius: topLeftRadius
             color: "transparent"
             border.width: root.full ? 0 : 1
@@ -64,11 +79,11 @@ Decoration {
         }
         Rectangle {
             id: header
-            anchors { top: parent.top; left: parent.left; right: parent.right; margins: root.full ? 0 : 1 }
-            height: root.bar - (root.full ? 0 : 1)
-            topLeftRadius: root.full ? 0 : 11
+            anchors { top: parent.top; left: parent.left; right: parent.right; margins: root.full || root.shaped ? 0 : 1 }
+            height: root.bar - (root.full || root.shaped ? 0 : 1)
+            topLeftRadius: root.corner
             topRightRadius: topLeftRadius
-            color: root.dark ? "#b0111c2b" : "#c4edf7ff"
+            color: root.dark ? Material.dark : Material.light
             Controls {
                 id: leading
                 anchors.left: parent.left
@@ -123,6 +138,9 @@ Decoration {
                 }
                 opacity: root.active || hovered ? 1 : 0.65
                 Rectangle {
+                    id: hoverDisc
+                    readonly property real centerX: x + width / 2
+                    readonly property real centerY: y + height / 2
                     anchors.centerIn: parent
                     width: 25; height: 25; radius: 13
                     color: control.close ? "#e25360" : root.ink
@@ -131,7 +149,9 @@ Decoration {
                 }
                 Rectangle {
                     visible: control.minimize || control.close
-                    anchors.centerIn: parent
+                    // Share the painted center instead of rounding the two rectangles independently.
+                    x: hoverDisc.centerX - width / 2
+                    y: hoverDisc.centerY - height / 2
                     width: control.close ? 14 : 11
                     height: 1.5; radius: 1
                     color: control.stroke
@@ -146,22 +166,24 @@ Decoration {
                 }
                 Rectangle {
                     visible: control.maximize
-                    anchors.centerIn: parent
-                    anchors.horizontalCenterOffset: root.full ? -1 : 0
-                    anchors.verticalCenterOffset: root.full ? 1 : 0
+                    x: hoverDisc.centerX - width / 2 - (root.full ? 1 : 0)
+                    y: hoverDisc.centerY - height / 2 + (root.full ? 1 : 0)
                     width: root.full ? 9 : 11; height: width; radius: 2.5
                     border.width: 1; border.color: control.stroke
                     color: "transparent"
                     Rectangle {
                         visible: root.full
+                        antialiasing: true
                         x: 2; y: -2; width: 9; height: 1
                         color: control.stroke
-                        Rectangle { x: 8; width: 1; height: 9; color: control.stroke }
+                        Rectangle { x: 8; width: 1; height: 9; antialiasing: true; color: control.stroke }
                     }
                 }
                 Item {
-                    anchors.centerIn: parent
                     visible: control.pin
+                    // The tilted pin's wider head shifts its visible bounds up and right.
+                    x: hoverDisc.centerX - width / 2 - (control.toggled ? 0 : 0.5)
+                    y: hoverDisc.centerY - height / 2 + (control.toggled ? 0 : 0.5)
                     width: 14; height: 14
                     rotation: control.toggled ? 0 : 40
                     readonly property color tone: control.toggled ? "#3baaf2" : control.stroke
@@ -174,7 +196,8 @@ Decoration {
                     Rectangle { x: 6.25; y: 8; width: 1.5; height: 5; radius: 1; color: parent.tone }
                 }
                 Kirigami.Icon {
-                    anchors.centerIn: parent
+                    x: hoverDisc.centerX - width / 2
+                    y: hoverDisc.centerY - height / 2
                     visible: !control.close && !control.minimize && !control.maximize && !control.spacer && !control.pin
                     width: control.menu ? 19 : 15; height: width
                     color: control.toggled ? "#45b6f3" : control.stroke

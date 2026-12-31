@@ -2,7 +2,6 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import org.kde.kirigami as Kirigami
 import org.kde.ksvg as KSvg
 import org.kde.layershell as LS
 import org.kde.plasma.shell as Shell
@@ -65,7 +64,7 @@ PlasmoidItem {
     Binding {
         target: root.panelGrid
         property: "columnSpacing"
-        when: !!root.panelGrid && !!root.view && root.launcherOnly && !Plasmoid.containment.corona.editMode
+        when: !!root.panelGrid && !!root.view && root.launcherOnly && Plasmoid.containment?.corona?.editMode === false
         value: 0
     }
 
@@ -106,75 +105,21 @@ PlasmoidItem {
         value: search.registered ? LS.Window.LayerTop : LS.Window.LayerOverlay
     }
 
-    // KWin's Slide effect elevates docks above layer-shell overlays during
-    // the transition. Reserve the search area before the first slide frame.
-    // Move the clock frame out of view. Only trim the part of the system
-    // tray that would intersect the search field, without resizing the panel.
-    readonly property var panel: Window.window
-    readonly property bool avoiding: search.registered && !!view && !!background
-        && !!container && !!view.floating && !Plasmoid.containment.corona.editMode
-    readonly property real frameWidth: (view?.width ?? 0) - (view?.leftFloatingPadding ?? 0)
-        - (view?.rightFloatingPadding ?? 0)
-    // KRunner uses 25 grid units for its field. Allow for the three
-    // toolbar buttons, margins and a small gap on either side.
-    readonly property int searchRadius: Math.ceil(12.5 * Kirigami.Units.gridUnit
-        + 1.5 * Kirigami.Units.iconSizes.smallMedium + 7 * Kirigami.Units.smallSpacing + 11)
-    readonly property int trim: {
-        if (!avoiding || !tray || panel?.alignment !== Qt.AlignRight) return 0
-        const space = Screen.width / 2 - searchRadius - (view?.rightFloatingPadding ?? 0)
-        // Round outwards to a whole tray slot. Keep the remaining icons
-        // stationary, with their original spacing and input coordinates.
-        const slot = Math.max(1, trayGrid?.cellWidth || (thickness - 16))
-        return Math.max(0, Math.ceil((frameWidth - space) / slot)) * slot
+    RunnerAvoidance {
+        view: root.view
+        background: root.background
+        container: root.container
+        active: search.registered && Plasmoid.containment?.corona?.editMode === false
+        alignment: root.Window.window?.alignment ?? 0
+        screenWidth: root.Screen.width
+        traySlot: root.tray ? (root.trayGrid?.cellWidth || root.thickness - 16) : 0
     }
-    readonly property bool park: avoiding && ((panel?.alignment & Qt.AlignHCenter) !== 0
-        || (trim > 0 && frameWidth - trim < 30))
-    readonly property bool crop: trim > 0 && !park
-    readonly property int insetClip: 6
 
-    // The blur region depends on both the SVG mask and its offset. Moving
-    // the frame alone does not notify PanelView that the region has moved.
-    function refreshMask() {
-        if (typeof view?.panelMaskChanged === "function") view.panelMaskChanged()
-    }
-    onParkChanged: Qt.callLater(refreshMask)
-    onTrimChanged: Qt.callLater(refreshMask)
-
-    Binding {
-        target: root.background
-        property: "x"
-        when: root.park || root.crop
-        value: root.park ? (root.view?.width ?? 0) + 32 : (root.view?.leftFloatingPadding ?? 0) + root.trim
-    }
-    Binding {
-        target: root.background
-        property: "width"
-        when: root.crop
-        value: root.frameWidth - root.trim
-    }
-    Binding {
-        target: root.container
-        property: "width"
-        when: root.crop
-        value: root.frameWidth - root.trim - 2 * root.insetClip
-    }
-    Binding {
-        target: root.container
-        property: "clip"
-        when: root.crop
-        value: true
-    }
-    Binding {
-        target: root.view?.containment?.anchors ?? null
-        property: "leftMargin"
-        when: root.crop
-        value: -root.trim - root.insetClip
-    }
-    Binding {
-        target: root.view?.containment?.anchors ?? null
-        property: "rightMargin"
-        when: root.crop
-        value: -root.insetClip
+    // A missing containment API should disable just the affected enhancements.
+    function appletItem(host, applet) {
+        if (!applet || !host || host.loading || typeof host.itemFor !== "function") return null
+        const item = host.itemFor(applet)
+        return item instanceof Item ? item : null
     }
 
     // Only replace selection marks in Mist's top panels. Leave keyboard focus
@@ -197,7 +142,7 @@ PlasmoidItem {
         delegate: PanelIndicator {
             required property var modelData
             parent: root.container
-            readonly property Item applet: root.view?.containment?.itemFor(modelData) ?? null
+            readonly property Item applet: root.appletItem(root.view?.containment, modelData)
             tray: modelData === root.tray
             arrow: tray ? root.trayGrid?.parent?.children.find(c => "arrowAnimationDuration" in c) ?? null : null
             frame: {
@@ -238,8 +183,7 @@ PlasmoidItem {
         }, () => {}, reply => console.warn("Mist blur", reply.error.message))
     }
     readonly property Item trayGrid: {
-        if (!tray || !view?.containment || view.containment.loading) return null
-        const queue = [view.containment.itemFor(tray)]
+        const queue = [appletItem(view?.containment, tray)]
         for (let item of queue) {
             if (!item) continue
             if (item instanceof GridView) return item
@@ -248,16 +192,11 @@ PlasmoidItem {
         return null
     }
     readonly property var battery: tray?.applets?.find(a => a.pluginName === "org.kde.plasma.battery") ?? null
-    readonly property Item batteryIcon: {
-        if (!battery) return null
-        for (let p = parent; p; p = p.parent) {
-            if (p instanceof ContainmentItem && !p.loading)
-                return p.itemFor(tray)?.itemFor(battery)?.compactRepresentationItem ?? null
-        }
-        return null
-    }
+    readonly property Item batteryIcon: appletItem(appletItem(view?.containment, tray), battery)
+        ?.compactRepresentationItem ?? null
     onBatteryIconChanged: {
-        if (!batteryIcon || Plasmoid.configuration.initializedBatteryId === battery.id) return
+        if (!batteryIcon || !battery?.configuration || !("showPercentage" in battery.configuration)
+                || Plasmoid.configuration.initializedBatteryId === battery.id) return
         battery.configuration.showPercentage = true
         Plasmoid.configuration.initializedBatteryId = battery.id
     }

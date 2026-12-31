@@ -84,11 +84,14 @@ KWin.TabBoxSwitcher {
                             elide: Text.ElideMiddle
                             font.weight: tile.chosen ? Font.DemiBold : Font.Normal
                         }
-                        Rectangle {
+                        SelectionMark {
                             anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 8 }
-                            width: tile.chosen ? 22 : 0; height: 3; radius: 1.5
-                            color: surface.accent
-                            Behavior on width { NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutCubic } }
+                            height: 3
+                            selected: tile.chosen
+                            selectedWidth: 22
+                            restingWidth: 0
+                            accent: surface.accent
+                            easingType: Easing.OutCubic
                         }
                         PC.ToolButton {
                             id: closeButton

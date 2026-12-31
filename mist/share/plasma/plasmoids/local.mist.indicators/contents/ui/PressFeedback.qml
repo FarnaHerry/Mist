@@ -3,14 +3,14 @@ import org.kde.kirigami as Kirigami
 
 Item {
     id: feedback
-    required property Item task
-    parent: task
+    required property Item button
+    parent: button
     anchors.fill: parent
 
     // Plasma 将应用图标放在 Loader 下。只缩放它，徽章、标记和点击区域都不动。
     readonly property Item icon: {
-        if (!task) return null
-        for (const box of task.children) {
+        if (!button) return null
+        for (const box of button.children) {
             if (!(box instanceof Loader)) continue
             const item = box.children.find(child => child instanceof Kirigami.Icon)
             if (item) return item

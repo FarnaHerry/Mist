@@ -48,7 +48,7 @@ class SessionTests(unittest.TestCase):
 
     def test_foreign_defaults_survive(self):
         files = {self.logout: "[Icons]\nTheme=mine\n",
-                 self.kwin: "[TabBox]\nLayoutName=big_icons\n",
+                 self.kwin: "[Effect-blur]\nNoiseStrength=3\n\n[TabBox]\nLayoutName=big_icons\n",
                  self.splash: "[KSplash]\nTheme=org.kde.breeze.desktop\n"}
         for file, data in files.items():
             file.write_text(data)
@@ -56,6 +56,37 @@ class SessionTests(unittest.TestCase):
             self.sync(package)
             for file, data in files.items():
                 self.assertEqual(file.read_text(), data)
+
+    def test_noise_follows_theme_and_respects_personal_setting(self):
+        personal = self.path / 'kwinrc'
+        personal.write_text('[Effect-blur]\nBlurStrength=6\n')
+        self.kwin.write_text('[TabBox]\nLayoutName=big_icons\n')
+        env = dict(os.environ, HOME=str(self.path), XDG_CONFIG_HOME=str(self.path),
+                   XDG_CONFIG_DIRS=str(self.defaults))
+        def effective():
+            return subprocess.check_output(['kreadconfig6', '--file', 'kwinrc',
+                                            '--group', 'Effect-blur', '--key', 'NoiseStrength',
+                                            '--default', '5'], env=env, text=True).strip()
+        self.sync('local.mist.light')
+        self.assertEqual(effective(), '0')
+        self.assertEqual(personal.read_text(), '[Effect-blur]\nBlurStrength=6\n')
+        personal.write_text('[Effect-blur]\nBlurStrength=6\nNoiseStrength=8\n')
+        self.sync('local.mist.glass')
+        self.assertEqual(effective(), '8')
+        self.sync('org.kde.breeze.desktop')
+        self.assertEqual(effective(), '8')
+        self.assertEqual(self.kwin.read_text(), '[TabBox]\nLayoutName=big_icons\n')
+
+    def test_do_not_claim_existing_zero_or_remove_new_value(self):
+        self.kwin.write_text('[Effect-blur]\nNoiseStrength=0\n')
+        self.sync('local.mist.glass')
+        self.sync('other')
+        self.assertEqual(self.kwin.read_text(), '[Effect-blur]\nNoiseStrength=0\n')
+        self.kwin.unlink()
+        self.sync('local.mist.glass')
+        self.kwin.write_text(self.kwin.read_text().replace('NoiseStrength=0', 'NoiseStrength=4'))
+        self.sync('other')
+        self.assertEqual(self.kwin.read_text(), '[Effect-blur]\nNoiseStrength=4\n')
 
     def test_packages(self):
         for kind, name in [('tabbox', 'local.mist.switcher'), ('scripts', 'local.mist.desktops')]:

@@ -1,31 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="82" height="90" viewBox="0 -8 82 90">
-<g id="center"><rect x="25" y="25" width="32" height="32" fill="#111725" fill-opacity="0.38"/>
+<g id="center"><rect x="25" y="25" width="32" height="32" fill="#111725" fill-opacity="0.33"/>
 </g>
-<g id="top"><rect x="25" width="32" height="25" fill="#111725" fill-opacity="0.38"/>
+<g id="top"><rect x="25" width="32" height="25" fill="#111725" fill-opacity="0.33"/>
 <rect x="25" y="-8" width="1" height="8" fill="none"/>
 <path d="M25 0h32v1h-32Z" fill="#eef5ff" fill-opacity="0.24"/>
 </g>
-<g id="bottom"><rect x="25" y="57" width="32" height="25" fill="#111725" fill-opacity="0.38"/>
+<g id="bottom"><rect x="25" y="57" width="32" height="25" fill="#111725" fill-opacity="0.33"/>
 <path d="M25 81h32v1h-32Z" fill="#eef5ff" fill-opacity="0.125"/>
 </g>
-<g id="left"><rect y="25" width="25" height="32" fill="#111725" fill-opacity="0.38"/>
+<g id="left"><rect y="25" width="25" height="32" fill="#111725" fill-opacity="0.33"/>
 <path d="M0 25v32h1v-32Z" fill="#eef5ff" fill-opacity="0.18"/>
 </g>
-<g id="right"><rect x="57" y="25" width="25" height="32" fill="#111725" fill-opacity="0.38"/>
+<g id="right"><rect x="57" y="25" width="25" height="32" fill="#111725" fill-opacity="0.33"/>
 <path d="M81 25v32h1v-32Z" fill="#eef5ff" fill-opacity="0.18"/>
 </g>
-<g id="topleft"><path d="M0 25 A25 25 0 0 1 25 0 L25 25Z" fill="#111725" fill-opacity="0.38"/>
+<g id="topleft"><path d="M0 25 A25 25 0 0 1 25 0 L25 25Z" fill="#111725" fill-opacity="0.33"/>
 <rect x="0" y="-8" width="1" height="8" fill="none"/>
 <path d="M0 25 A25 25 0 0 1 25 0 L25 1 A24 24 0 0 0 1 25Z" fill="#eef5ff" fill-opacity="0.22"/>
 </g>
-<g id="topright"><path d="M82 25 A25 25 0 0 0 57 0 L57 25Z" fill="#111725" fill-opacity="0.38"/>
+<g id="topright"><path d="M82 25 A25 25 0 0 0 57 0 L57 25Z" fill="#111725" fill-opacity="0.33"/>
 <rect x="57" y="-8" width="1" height="8" fill="none"/>
 <path d="M82 25 A25 25 0 0 0 57 0 L57 1 A24 24 0 0 1 81 25Z" fill="#eef5ff" fill-opacity="0.22"/>
 </g>
-<g id="bottomleft"><path d="M0 57 A25 25 0 0 0 25 82 L25 57Z" fill="#111725" fill-opacity="0.38"/>
+<g id="bottomleft"><path d="M0 57 A25 25 0 0 0 25 82 L25 57Z" fill="#111725" fill-opacity="0.33"/>
 <path d="M0 57 A25 25 0 0 0 25 82 L25 81 A24 24 0 0 1 1 57Z" fill="#eef5ff" fill-opacity="0.15"/>
 </g>
-<g id="bottomright"><path d="M82 57 A25 25 0 0 1 57 82 L57 57Z" fill="#111725" fill-opacity="0.38"/>
+<g id="bottomright"><path d="M82 57 A25 25 0 0 1 57 82 L57 57Z" fill="#111725" fill-opacity="0.33"/>
 <path d="M82 57 A25 25 0 0 1 57 82 L57 81 A24 24 0 0 0 81 57Z" fill="#eef5ff" fill-opacity="0.15"/>
 </g>
 <g id="mask-center"><rect x="25" y="25" width="32" height="32" fill="#ffffff" fill-opacity="1"/>

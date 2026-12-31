@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import "Mist.js" as Mist
 import org.kde.kirigami as Kirigami
 
 Rectangle {
@@ -12,7 +13,7 @@ Rectangle {
     // expander instead. For a visible applet, follow its actual grid cell.
     readonly property Item selected: tray ? frame?.highlightedItem ?? null : frame
     readonly property Item target: tray && selected === frame?.parent ? arrow : selected
-    readonly property bool ready: !!frame && !!parent && (!tray || !!arrow)
+    readonly property bool ready: !!frame && !!parent && (!tray || (!!arrow && "highlightedItem" in frame))
     readonly property int duration: Kirigami.Units.longDuration
     Binding {
         target: mark.frame
@@ -27,7 +28,7 @@ Rectangle {
     height: 2
     radius: height / 2
     antialiasing: true
-    color: Kirigami.Theme.backgroundColor.hslLightness < 0.5 ? "#85dcff" : "#1255ae"
+    color: Kirigami.Theme.backgroundColor.hslLightness < 0.5 ? Mist.accentDark : Mist.accentLight
     anchors.bottom: parent?.bottom
     anchors.bottomMargin: 2
     visible: ready && opacity > 0

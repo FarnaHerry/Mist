@@ -1,12 +1,14 @@
 """Generate native Plasma FrameSvg backgrounds and their KWin blur masks."""
 from pathlib import Path
 
-def frame(radius, tint, opacity, margin, panel, light=False, name_prefix='', top_gap=0):
+
+def frame(radius, tint, opacity, margin, light, *, north_radius=None, name_prefix='', top_gap=0):
+    panel = north_radius is not None
     r=radius
     n=32
     a=r+n
     size=2*r+n
-    canvas=max(size,62) if panel else size
+    canvas=max(size, 2*north_radius+n) if panel else size
     parts=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{canvas}" height="{canvas+top_gap}" viewBox="0 {-top_gap} {canvas} {canvas+top_gap}">']
     for mask in (False, True):
         prefix=('mask-' if mask else '')+name_prefix
@@ -35,8 +37,8 @@ def frame(radius, tint, opacity, margin, panel, light=False, name_prefix='', top
     if name_prefix:
         return parts[1:]
     if panel:
-        # Top capsules are 30 px high. Keep the Dock's original 13 px corners.
-        parts.extend(frame(15, tint, opacity, margin, True, light, 'north-'))
+        # The north panel and Dock use separate slices in the same SVG.
+        parts.extend(frame(north_radius, tint, opacity, margin, light, name_prefix='north-'))
         for edge in ('top','bottom','left','right'):
             parts.append(f'<rect id="north-hint-{edge}-margin" x="12" y="18" width="{margin}" height="{margin}" fill="none"/>')
     if not panel:
@@ -50,26 +52,36 @@ def frame(radius, tint, opacity, margin, panel, light=False, name_prefix='', top
         parts.append(f'<rect id="thick-center" x="{r}" y="{r}" width="{n}" height="{n}" fill="{tint}" fill-opacity="{opacity}"/>')
     return '\n'.join(parts+['</svg>',''])
 
-root=Path(__file__).resolve().parent/'share/plasma/desktoptheme'
-for theme,tint,base_opacity in [('mist-glass','#111725',0.38),
-                               ('mist-glass-light','#f7fbff',0.64)]:
-    for kind in ('widgets/panel-background','dialogs/background'):
-        panel=kind.startswith('widgets')
-        for variant in ('','opaque'):
-            file=root/theme/variant/(kind+'.svg')
-            file.parent.mkdir(parents=True,exist_ok=True)
-            opacity=0.95 if variant else base_opacity
-            file.write_text(frame(13 if panel else 16,tint,opacity,4 if panel else 11,
-                                  panel,light=theme.endswith('-light')))
-            if not panel:
-                light=theme.endswith('-light')
-                file.with_name("mist-notification.svg").write_text(
-                    frame(16, tint, 0.95 if variant else (0.68 if light else 0.50),
-                          11, False, light=light))
-                for suffix,gap in [('',0),('-top',8)]:
-                    file.with_name(f'mist-runner{suffix}.svg').write_text(
-                        frame(25, tint, opacity, 11, False, light=light, top_gap=gap))
 
-tasks=Path('widgets/tasks.svg')
-(root/'mist-glass-light'/tasks).write_text(
-    (root/'mist-glass'/tasks).read_text().replace('#85dcff','#1255ae'))
+def frames(theme, out: Path):
+    files = {}
+    for light, name in ((False, 'mist-glass'), (True, 'mist-glass-light')):
+        base = theme.plasma.light if light else theme.plasma.dark
+        notice = theme.notification.light if light else theme.notification.dark
+        for variant in ('', 'opaque'):
+            folder = out / name / variant
+            opacity = theme.opaque_opacity if variant else base.opacity
+            files[folder / 'widgets/panel-background.svg'] = frame(
+                theme.dock_radius, base.background, opacity, 4, light, north_radius=theme.panel_radius)
+            dialogs = folder / 'dialogs'
+            files[dialogs / 'background.svg'] = frame(
+                theme.dialog_radius, base.background, opacity, 11, light)
+            files[dialogs / 'mist-notification.svg'] = frame(
+                theme.dialog_radius, notice.background, theme.opaque_opacity if variant else notice.opacity,
+                11, light)
+            for suffix, gap in (('', 0), ('-top', 8)):
+                files[dialogs / f'mist-runner{suffix}.svg'] = frame(
+                    theme.krunner_radius, base.background, opacity, 11, light, top_gap=gap)
+
+    tasks = (Path(__file__).parent / 'theme/tasks.svg.in').read_text()
+    for name, accent in (('mist-glass', theme.selection.dark), ('mist-glass-light', theme.selection.light)):
+        files[out / name / 'widgets/tasks.svg'] = tasks.replace('@ACCENT@', accent)
+    return files
+
+
+if __name__ == '__main__':
+    import sys
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from mist.theme.generate import main
+    sys.exit(main('frames'))

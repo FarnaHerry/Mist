@@ -1,0 +1,15 @@
+name: Check theme assets
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  theme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 -B mist/tests/test_theme.py
+      - run: python3 -B mist/theme/generate.py --check

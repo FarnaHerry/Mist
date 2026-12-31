@@ -2,10 +2,10 @@
  <path id="topleft" d="M0 11A11 11 0 0 1 11 0V11Z"/>
  <path id="topright" d="M21 0A11 11 0 0 1 32 11H21Z"/>
  <path id="top" d="M11 0h10v11H11Z"/>
- <path id="left" d="M0 11h11v20H0Z"/>
- <path id="right" d="M21 11h11v20H21Z"/>
- <path id="center" d="M11 11h10v20H11Z"/>
- <path id="bottomleft" d="M0 31h11v1H0Z"/>
- <path id="bottom" d="M11 31h10v1H11Z"/>
- <path id="bottomright" d="M21 31h11v1H21Z"/>
+ <path id="left" d="M0 11h11v10H0Z"/>
+ <path id="right" d="M21 11h11v10H21Z"/>
+ <path id="center" d="M11 11h10v10H11Z"/>
+ <path id="bottomleft" d="M0 21A11 11 0 0 0 11 32V21Z"/>
+ <path id="bottom" d="M11 21h10v11H11Z"/>
+ <path id="bottomright" d="M21 32A11 11 0 0 0 32 21H21Z"/>
 </svg>

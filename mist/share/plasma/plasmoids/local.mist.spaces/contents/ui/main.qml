@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import "Mist.js" as Mist
 import QtQuick.Layouts
 import QtQuick.Controls as QQC
 import org.kde.kirigami as K
@@ -44,15 +45,16 @@ PlasmoidItem {
                         member: "setCurrentDesktop", arguments: [new DBus.int32(index+1)]
                     })
                     background: Item {
-                        Rectangle {
+                        SelectionMark {
                             anchors.centerIn: parent
-                            width: space.active ? 24 : space.hovered || space.visualFocus ? 14 : 7
                             height: 7
-                            radius: 3.5
-                            color: space.active ? (root.dark ? "#a7e1ff" : "#1255ae")
-                                : Qt.alpha(root.dark ? "#ffffff" : "#19304e", space.hovered ? 1 : 0.6)
-                            Behavior on width { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
-                            Behavior on color { ColorAnimation { duration: 150 } }
+                            selected: space.active
+                            selectedWidth: 24
+                            restingWidth: space.hovered || space.visualFocus ? 14 : 7
+                            accent: root.dark ? "#a7e1ff" : Mist.accentLight
+                            restingColor: Qt.alpha(root.dark ? "#ffffff" : "#19304e", space.hovered ? 1 : 0.6)
+                            duration: Mist.transitionMs
+                            easingType: Easing.OutCubic
                         }
                     }
                     contentItem: Item {}

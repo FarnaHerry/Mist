@@ -33,5 +33,10 @@ Item {
     function select(index: int) {
         nativeFrame.highlightedItem = [null, trayRoot, bluetooth, network][index]
     }
+    Item { id: other; objectName: "other" }
+    function changeFrame() {
+        mark.arrow = expander
+        mark.frame = other
+    }
     function detach() { mark.arrow = null }
 }

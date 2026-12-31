@@ -1,0 +1,9 @@
+{
+    "KPlugin": {
+        "Id": "local.mist.frame",
+        "Name": "Mist",
+        "Name[zh_CN]": "雾璃",
+        "License": "GPL-3.0-or-later"
+    },
+    "org.kde.kdecoration3": {}
+}

@@ -1,0 +1,280 @@
+--- a/blur.h
++++ b/blur.h
+@@ -13,4 +13,5 @@
+ 
+ #include <QList>
++#include <QElapsedTimer>
+ 
+ #include <unordered_map>
+@@ -23,4 +24,12 @@
+ struct BlurRenderData
+ {
++    // The last offscreen upsample already lives in framebuffers[1].
++    Region cachedArea;
++    Rect sourceRect;
++    Rect deviceRect;
++    qreal scale = 0;
++    QElapsedTimer lastPaint;
++    quint64 resetSerial = 0;
++
+     /// Temporary render targets needed for the Dual Kawase algorithm, the first texture
+     /// contains not blurred background behind the window, it's cached.
+@@ -141,4 +150,15 @@
+     } m_noisePass;
+ 
++    void invalidateScene();
++    void watchOutput(LogicalOutput *output);
++    void resetBuffers();
++    quint64 m_resetSerial = 1;
++    bool m_sleeping = false;
++    bool m_unsafeFrame = false;
++    void invalidateAbove(EffectWindow *source);
++    bool m_cache = false;
++    bool m_trace = false;
++    quint64 m_hits = 0;
++    quint64 m_misses = 0;
+     bool m_valid = false;
+ #if KWIN_BUILD_X11
+--- a/blur.cpp
++++ b/blur.cpp
+@@ -12,4 +12,6 @@
+ 
+ #include "core/rendertarget.h"
++#include "core/session.h"
++#include "main.h"
+ #include "core/renderviewport.h"
+ #include "effect/effecthandler.h"
+@@ -39,4 +41,5 @@
+ #include <cmath> // for ceil()
+ #include <cstdlib>
++#include <cstdio>
+ 
+ #include <KConfigGroup>
+@@ -155,4 +158,32 @@
+     }
+ 
++    m_trace = qEnvironmentVariableIsSet("MIST_CACHE_TRACE");
++    connect(effects, &EffectsHandler::stackingOrderChanged, this, &BlurEffect::invalidateScene);
++    connect(effects, &EffectsHandler::desktopChanged, this, &BlurEffect::invalidateScene);
++    connect(effects, &EffectsHandler::activeFullScreenEffectChanged, this, &BlurEffect::invalidateScene);
++    connect(effects, &EffectsHandler::windowClosed, this, &BlurEffect::invalidateScene);
++    connect(effects, &EffectsHandler::windowActivated, this, &BlurEffect::invalidateScene);
++    connect(effects, &EffectsHandler::virtualScreenGeometryChanged, this, &BlurEffect::invalidateScene);
++    connect(effects, &EffectsHandler::screenAboutToLock, this, &BlurEffect::resetBuffers);
++    connect(effects, &EffectsHandler::screenLockingChanged, this, &BlurEffect::resetBuffers);
++    connect(effects, &EffectsHandler::screenAdded, this, &BlurEffect::watchOutput);
++    connect(effects, &EffectsHandler::screenRemoved, this, &BlurEffect::invalidateScene);
++    connect(effects, &EffectsHandler::desktopChanging, this, &BlurEffect::invalidateScene);
++    connect(effects, &EffectsHandler::desktopChangingCancelled, this, &BlurEffect::invalidateScene);
++    connect(effects, &EffectsHandler::showingDesktopChanged, this, &BlurEffect::invalidateScene);
++    for (auto *output : effects->screens()) {
++        watchOutput(output);
++    }
++    auto *session = kwinApp()->session();
++    connect(session, &Session::aboutToSleep, this, [this] {
++        m_sleeping = true;
++        resetBuffers();
++    });
++    connect(session, &Session::awoke, this, [this] {
++        m_sleeping = false;
++        resetBuffers();
++        effects->addRepaintFull();
++    });
++    connect(session, &Session::activeChanged, this, &BlurEffect::resetBuffers);
+     initBlurStrengthValues();
+     reconfigure(ReconfigureAll);
+@@ -250,4 +281,12 @@
+ void BlurEffect::reconfigure(ReconfigureFlags flags)
+ {
++    invalidateScene();
++    const KConfig config(QStringLiteral("kwinrc"), KConfig::SimpleConfig);
++    m_cache = config.group("MistExperiment").readEntry("Cache", false);
++    if (m_trace) {
++        fprintf(stderr, "mist-trace next=%d hits=%llu misses=%llu\n",
++                int(m_cache), static_cast<unsigned long long>(m_hits), static_cast<unsigned long long>(m_misses));
++        m_hits = m_misses = 0;
++    }
+     BlurConfig::self()->read();
+ 
+@@ -266,6 +305,61 @@
+ }
+ 
++void BlurEffect::watchOutput(LogicalOutput *output)
++{
++    invalidateScene();
++    connect(output, &LogicalOutput::geometryChanged, this, &BlurEffect::invalidateScene);
++    connect(output, &LogicalOutput::scaleChanged, this, &BlurEffect::invalidateScene);
++    connect(output, &LogicalOutput::changed, this, &BlurEffect::invalidateScene);
++    connect(output, &LogicalOutput::transformChanged, this, &BlurEffect::invalidateScene);
++    connect(output, &LogicalOutput::currentModeChanged, this, &BlurEffect::invalidateScene);
++    connect(output, &LogicalOutput::blendingColorChanged, this, &BlurEffect::invalidateScene);
++}
++
++void BlurEffect::resetBuffers()
++{
++    // Drop the old textures on next draw, when the GL context is current.
++    ++m_resetSerial;
++    invalidateScene();
++    if (m_trace) {
++        fprintf(stderr, "mist-reset serial=%llu sleeping=%d locked=%d\n",
++                static_cast<unsigned long long>(m_resetSerial), int(m_sleeping), int(effects->isScreenLocked()));
++    }
++}
++
++void BlurEffect::invalidateScene()
++{
++    for (auto &[window, data] : m_windows) {
++        for (auto &[view, buffer] : data.render) {
++            buffer.cachedArea = {};
++        }
++    }
++}
++
++void BlurEffect::invalidateAbove(EffectWindow *source)
++{
++    if (!m_cache) {
++        return;
++    }
++    // A changed surface is not its own backdrop. Invalidate every higher
++    // layer, including indirect dependencies through other translucent windows.
++    const auto order = effects->stackingOrder();
++    const auto index = order.indexOf(source);
++    if (index < 0) {
++        invalidateScene();
++        return;
++    }
++    for (auto i = index + 1; i < order.size(); ++i) {
++        auto it = m_windows.find(order.at(i));
++        if (it != m_windows.end()) {
++            for (auto &[view, buffer] : it->second.render) {
++                buffer.cachedArea = {};
++            }
++        }
++    }
++}
++
+ void BlurEffect::updateBlurRegion(EffectWindow *w)
+ {
++    invalidateScene();
+     std::optional<RegionF> content;
+     std::optional<RegionF> frame;
+@@ -331,4 +425,11 @@
+ void BlurEffect::slotWindowAdded(EffectWindow *w)
+ {
++    connect(w, &EffectWindow::windowDamaged, this, &BlurEffect::invalidateAbove);
++    connect(w, &EffectWindow::windowFrameGeometryChanged, this, &BlurEffect::invalidateScene);
++    connect(w, &EffectWindow::windowExpandedGeometryChanged, this, &BlurEffect::invalidateScene);
++    connect(w, &EffectWindow::windowOpacityChanged, this, &BlurEffect::invalidateScene);
++    connect(w, &EffectWindow::minimizedChanged, this, &BlurEffect::invalidateScene);
++    connect(w, &EffectWindow::windowHiddenChanged, this, &BlurEffect::invalidateScene);
++    connect(w, &EffectWindow::windowDesktopsChanged, this, &BlurEffect::invalidateScene);
+     SurfaceInterface *surf = w->surface();
+ 
+@@ -355,4 +456,5 @@
+ void BlurEffect::slotWindowDeleted(EffectWindow *w)
+ {
++    invalidateScene();
+     if (auto it = m_windows.find(w); it != m_windows.end()) {
+         effects->makeOpenGLContextCurrent();
+@@ -390,4 +492,5 @@
+     }
+ 
++    connect(w->decoration(), &KDecoration3::Decoration::damaged, this, &BlurEffect::invalidateScene, Qt::UniqueConnection);
+     connect(w->decoration(), &KDecoration3::Decoration::blurRegionChanged, this, [this, w]() {
+         updateBlurRegion(w);
+@@ -482,4 +585,8 @@
+ {
+     m_currentView = data.view;
++    // Capture and filtered views may exclude windows that are visible on the desktop.
++    m_unsafeFrame = !data.view || !data.view->backendOutput() || !data.view->logicalOutput()
++        || m_sleeping || !kwinApp()->session()->isActive() || effects->isScreenLocked()
++        || effects->activeFullScreenEffect();
+ 
+     effects->prePaintScreen(data);
+@@ -508,4 +615,11 @@
+ bool BlurEffect::drawWindow(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, int mask, const Region &deviceRegion, WindowPaintData &data)
+ {
++    if (m_cache && !m_unsafeFrame && ((mask & (PAINT_SCREEN_TRANSFORMED | PAINT_SCREEN_WITH_TRANSFORMED_WINDOWS | PAINT_WINDOW_TRANSFORMED))
++                    || data.opacity() != 1.0 || data.xScale() != 1 || data.yScale() != 1
++                    || data.xTranslation() || data.yTranslation() || data.brightness() != 1.0
++                    || data.saturation() != 1.0 || effects->activeFullScreenEffect())) {
++        m_unsafeFrame = true;
++        invalidateScene();
++    }
+     blur(renderTarget, viewport, w, mask, deviceRegion, data);
+ 
+@@ -608,5 +722,7 @@
+     }
+ 
+-    if (renderInfo.framebuffers.size() != (m_iterationCount + 1) || renderInfo.textures[0]->size() != backgroundRect.size() || renderInfo.textures[0]->internalFormat() != textureFormat) {
++    if (renderInfo.resetSerial != m_resetSerial || renderInfo.framebuffers.size() != (m_iterationCount + 1) || renderInfo.textures[0]->size() != backgroundRect.size() || renderInfo.textures[0]->internalFormat() != textureFormat) {
++        renderInfo.cachedArea = {};
++        renderInfo.resetSerial = m_resetSerial;
+         renderInfo.framebuffers.clear();
+         renderInfo.textures.clear();
+@@ -637,6 +753,25 @@
+     // Fetch the pixels behind the shape that is going to be blurred.
+     const Region dirtyRegion = viewport.mapFromDeviceCoordinatesContained(deviceRegion) & backgroundRect;
+-    for (const Rect &dirtyRect : dirtyRegion.rects()) {
+-        renderInfo.framebuffers[0]->blitFromRenderTarget(renderTarget, viewport, dirtyRect, dirtyRect.translated(-backgroundRect.topLeft()));
++    // Split windows and nonstandard views keep the unmodified blur path.
++    const bool eligible = m_cache && !m_unsafeFrame && w->isNormalWindow() && opacity == 1.0
++        && viewport.renderRect().contains(w->frameGeometry())
++        && !(mask & (PAINT_SCREEN_TRANSFORMED | PAINT_SCREEN_WITH_TRANSFORMED_WINDOWS | PAINT_WINDOW_TRANSFORMED))
++        && !effects->activeFullScreenEffect() && !dirtyRegion.isEmpty();
++    // Never carry an old result across an idle period or a presentation gap.
++    if (!eligible || !renderInfo.lastPaint.isValid() || renderInfo.lastPaint.elapsed() > 200
++        || renderInfo.sourceRect != backgroundRect || renderInfo.deviceRect != deviceBackgroundRect
++        || renderInfo.scale != viewport.scale()) {
++        renderInfo.cachedArea = {};
++    }
++    // Keep the original on-screen pass for color, opacity, clipping and corners.
++    renderInfo.lastPaint.start();
++    const bool reuse = eligible && (dirtyRegion - renderInfo.cachedArea).isEmpty();
++    if (m_trace && w->isNormalWindow()) {
++        reuse ? ++m_hits : ++m_misses;
++    }
++    if (!reuse) {
++        for (const Rect &dirtyRect : dirtyRegion.rects()) {
++            renderInfo.framebuffers[0]->blitFromRenderTarget(renderTarget, viewport, dirtyRect, dirtyRect.translated(-backgroundRect.topLeft()));
++        }
+     }
+ 
+@@ -746,5 +881,5 @@
+ 
+     // The downsample pass of the dual Kawase algorithm: the background will be scaled down 50% every iteration.
+-    {
++    if (!reuse) {
+         ShaderManager::instance()->pushShader(m_downsamplePass.shader.get());
+ 
+@@ -773,5 +908,5 @@
+ 
+     // The upsample pass of the dual Kawase algorithm: the background will be scaled up 200% every iteration.
+-    {
++    if (!reuse) {
+         ShaderManager::instance()->pushShader(m_upsamplePass.shader.get());
+ 
+@@ -796,4 +931,11 @@
+ 
+         ShaderManager::instance()->popShader();
++        GLFramebuffer::popFramebuffer();
++        if (eligible) {
++            renderInfo.sourceRect = backgroundRect;
++            renderInfo.deviceRect = deviceBackgroundRect;
++            renderInfo.scale = viewport.scale();
++            renderInfo.cachedArea |= dirtyRegion;
++        }
+     }
+ 
+@@ -806,5 +948,4 @@
+         projectionMatrix.translate(scaledBackgroundRect.x(), scaledBackgroundRect.y());
+ 
+-        GLFramebuffer::popFramebuffer();
+         const auto &read = renderInfo.framebuffers[1];
+ 
+@@ -848,5 +989,4 @@
+         projectionMatrix.translate(scaledBackgroundRect.x(), scaledBackgroundRect.y());
+ 
+-        GLFramebuffer::popFramebuffer();
+         const auto &read = renderInfo.framebuffers[1];
+ 

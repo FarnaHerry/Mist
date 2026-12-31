@@ -12,6 +12,8 @@ import dolphinDark from '../../../mist/previews/dolphin-dark.png?url';
 import dolphinLight from '../../../mist/previews/dolphin-light.png?url';
 import termDark from '../../../mist/previews/apps/darkterminal.webp?url';
 import termLight from '../../../mist/previews/apps/lightterminal.webp?url';
+import settingsDark from '../../../mist/previews/mist-settings-dark.png?url';
+import settingsLight from '../../../mist/previews/mist-settings-light.png?url';
 interface Props { lang: 'zh-CN' | 'en' }
 const {lang} = Astro.props;
 const zh = lang === 'zh-CN';
@@ -21,11 +23,11 @@ const repo = 'https://github.com/FarnaHerry/Mist';
 const release = repo+'/releases/tag/v'+version;
 const download = `${repo}/releases/download/v${version}/Mist-${version}.zip`;
 const guide = repo+'/blob/main/'+t('README.md','README.en.md');
-const description = t('为 KDE Plasma 6 设计的玻璃主题。三段悬浮顶栏、居中应用坞、冰璃指针和明暗配套壁纸。','A glass theme for KDE Plasma 6 with floating panels, a centered dock, Mist Ice cursors and matching day and night wallpapers.');
+const description = t('KDE Plasma 6 玻璃主题。使用雾璃设置中心预览深浅色背景，调整圆角和模糊强度。','A glass theme for KDE Plasma 6. Preview light and dark surfaces, tune corner radii and adjust blur in Mist Settings.');
 const views = [
   [t('桌面布局','Desktop'),desktopDark,desktopLight,t('启动器、时钟和系统托盘分居顶栏三段。悬停底部应用坞，图标轻轻上浮。','Three floating panels separate the launcher, clock and system tray. Dock icons lift on hover.')],
   [t('窗口切换','Alt + Tab'),switchDark,switchLight,t('按 Alt + Tab 浏览实时缩略图。高亮边框和短线标出当前窗口。','Press Alt + Tab for live thumbnails. A fine outline and a short bar mark the selected window.')],
-  [t('文件管理器','Dolphin'),dolphinDark,dolphinLight,t('可选的 Kvantum 样式让文件区、工具栏和侧栏共享一层磨砂背景。','An optional Kvantum style places the toolbar, sidebar and files on a single frosted surface.')],
+  [t('文件管理器','Dolphin'),dolphinDark,dolphinLight,t('文件区、工具栏和侧栏共享一层磨砂背景。','The toolbar, sidebar and files share a single frosted surface.')],
   [t('终端','Konsole'),termDark,termLight,t('Konsole 配色方案保留清晰的文字，背景模糊交由 KWin 处理。','Konsole keeps text crisp while KWin blurs the desktop behind it.')]
 ];
 const command = `unzip Mist-${version}.zip\ncd Mist-${version}/mist\npython3 install.py\npython3 install.py --check`;
@@ -50,7 +52,7 @@ const command = `unzip Mist-${version}.zip\ncd Mist-${version}/mist\npython3 ins
       <img class="sea sunlit" src={day} alt="" fetchpriority="low" />
       <header>
         <a class="brand" href="#home"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12.5 12.5H7A5.5 5.5 0 1 1 12.5 7ZM15.5 12.5V7a5.5 5.5 0 1 1 5.5 5.5ZM15.5 15.5H21a5.5 5.5 0 1 1-5.5 5.5ZM12.5 15.5V21a5.5 5.5 0 1 1-5.5-5.5Z"/></svg>Mist</a>
-        <nav><a href="#preview">{t('实机预览','Preview')}</a><a href="#ice">{t('冰璃指针','Cursors')}</a><a href="#install">{t('安装','Install')}</a><a href={release}>{t('版本记录','Releases')}</a></nav>
+        <nav><a href="#settings">{t('设置中心','Settings')}</a><a href="#preview">{t('实机预览','Preview')}</a><a href="#ice">{t('冰璃指针','Cursors')}</a><a href="#install">{t('安装','Install')}</a><a href={release}>{t('版本记录','Releases')}</a></nav>
         <a class="language" href={zh?base+'en/':base} hreflang={zh?'en':'zh-CN'}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg>{t('English','简体中文')}</a>
       </header>
       <div class="center">
@@ -70,6 +72,17 @@ const command = `unzip Mist-${version}.zip\ncd Mist-${version}/mist\npython3 ins
         <a class="down" href="#preview" aria-label={t('查看实机预览','See preview')}><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></a>
       </div>
     </section>
+    <section class="inside settings" id="settings">
+      <div>
+        <p class="version">{t('新版功能','NEW IN')} · {version}</p>
+        <h2>{t('雾璃设置中心','Mist Settings')}</h2>
+        <p>{t('想让面板更通透，又不想看不清终端里的文字？分别调整七类背景的不透明度，在月夜和晨光之间切换预览，满意后再一起应用。','Make the panel more transparent while keeping the terminal easy to read. Adjust seven background opacities for each color scheme, preview both, then apply them together.')}</p>
+        <p>{t('圆角与悬停时长由深浅色共用。模糊强度是 KWin 全局设置，恢复雾璃默认值会保留它。','Both modes share corner radii and hover timing. Resetting Mist keeps your global KWin blur strength. The interface is in Simplified Chinese.')}</p>
+        <a href={release}>{t('查看完整更新日志','Read the release notes')} ↗</a>
+      </div>
+      <img loading="lazy" src={settingsDark} data-dark={settingsDark} data-light={settingsLight}
+           alt={t('设置中心的桌面预览和背景不透明度滑块','Desktop preview and opacity sliders in Mist Settings')} width="988" height="692"/>
+    </section>
     <section class="inside" id="preview">
       <div class="row"><h2>{t('实机预览','On the desktop')}</h2><button class="toggle" data-alt={t('深色','Dark')}>{t('浅色','Light')}</button></div>
       <div class="views" role="group" aria-label={t('选择画面','Select preview')}>
@@ -86,12 +99,12 @@ const command = `unzip Mist-${version}.zip\ncd Mist-${version}/mist\npython3 ins
     <section class="inside install" id="install">
       <div>
         <h2>{t('安装雾璃','Install Mist')}</h2>
-        <p>{t('已在 Fedora 45、Plasma 6.8.4 和 Wayland 上测试。下载发行包后，在下载目录运行以下命令。','Tested on Fedora 45 with Plasma 6.8.4 and Wayland. Run the commands from your downloads folder.')}</p>
+        <p>{t('已在 Fedora KDE 45、Plasma 6.8.4 和 Wayland 上测试。首次安装或从 0.1.x 升级需编译原生样式。请先按指南准备 CMake、C++20、Qt 6、KF6 和 KDecoration3 开发包。','Tested on Fedora KDE 45 with Plasma 6.8.4 and Wayland. First installs and upgrades from 0.1.x compile the native style. See the guide for CMake, C++20, Qt 6, KF6 and KDecoration3 build requirements.')}</p>
         <a href={download}>{t('下载主题包','Download ZIP')} ↓</a> <a href={guide}>{t('完整安装指南','Full guide')} ↗</a>
       </div>
       <div>
         <div class="code"><pre><code>{command}</code></pre><button id="copy" data-done={t('已复制','Copied')}>{t('复制','Copy')}</button></div>
-        <p>{t('在系统设置的「全局主题」中选择雾璃。升级时选择「外观」中的「鼠标指针」即可启用冰璃。勾选「桌面布局」会重建面板，建议先备份。','Choose Mist in Global Theme. To enable Mist Ice on upgrade, select Cursors under Appearance. Desktop Layout rebuilds the panels, so back them up first.')}</p>
+        <p>{t('安装后重新登录，选择 Mist Light 或 Mist Dark。只勾选「外观」可保留面板和固定应用。「桌面布局」会重建面板。','Log back in, then choose Mist Light or Mist Dark in Global Theme. Select Appearance alone to keep your panels and pins. Desktop Layout rebuilds panels.')}</p>
       </div>
     </section>
   </main>
@@ -104,7 +117,7 @@ const command = `unzip Mist-${version}.zip\ncd Mist-${version}/mist\npython3 ins
     function setMode(mode: string) {
       root.dataset.theme = mode;
       buttons.forEach(b => b.setAttribute('aria-pressed',String(b.dataset.mode === mode)));
-      document.querySelectorAll<HTMLImageElement>('figure img').forEach(img => img.src = img.dataset[mode]!);
+      document.querySelectorAll<HTMLImageElement>('img[data-dark][data-light]').forEach(img => img.src = img.dataset[mode]!);
       toggle.textContent = mode==='dark' ? lightLabel : toggle.dataset.alt!;
       try { localStorage.setItem('mist-appearance', mode) } catch {}
     }

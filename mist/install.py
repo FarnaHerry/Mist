@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""安装或移出当前用户的雾璃主题文件，不调用 Plasma 配置接口。"""
+"""安装、校验或卸载当前用户的雾璃主题、原生 Qt 样式与同步服务。"""
 import argparse
 import hashlib
 import os
@@ -9,6 +9,17 @@ import subprocess
 import tarfile
 import tempfile
 from datetime import datetime
+import sys
+
+sys.dont_write_bytecode = True
+import desktop
+import konsole
+import legacy
+import native_style
+import resize_defaults
+import preferences
+
+CONFIG = Path(os.environ.get('XDG_CONFIG_HOME') or Path.home()/'.config')
 
 SOURCE = Path(__file__).resolve().parent / 'share'
 TARGET = Path(os.environ.get('XDG_DATA_HOME') or Path.home()/'.local/share')
@@ -16,10 +27,7 @@ PARTS = sorted(path.parent.relative_to(SOURCE) for path in (SOURCE/'plasma').glo
 if len(PARTS) != 10:
     raise SystemExit("雾璃主题组件不完整")
 PARTS.extend([Path('kwin/tabbox/local.mist.switcher'), Path('kwin/scripts/local.mist.desktops')])
-PARTS.extend([Path('kwin/decorations/local.mist.window'), Path('themes/MistGlass')])
-PARTS.extend(Path('themes') / name for name in ('MistFiles', 'MistCalc', 'MistMenus'))
-PARTS.extend(Path('konsole') / f'MistGlass{mode}.{suffix}'
-             for mode in ('Dark', 'Light') for suffix in ('profile', 'colorscheme'))
+PARTS.append(Path('mist/theme_sync.py'))
 PARTS.extend([Path('mist/dolphin.py'), Path('systemd/user/mist-dolphin.path')])
 PARTS.extend([Path("mist/session.py"), Path("systemd/user/mist-session.path")])
 SERVICES = [Path(f"systemd/user/mist-{name}.service") for name in ("dolphin", "session")]
@@ -165,96 +173,147 @@ def main():
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument('--remove',action='store_true',help='将已安装的组件移到备份目录')
     modes.add_argument('--check',action='store_true',help='逐个比对安装文件')
+    modes.add_argument('--rebuild',action='store_true',help='强制重新编译 Mist Qt 插件并安装')
     args = parser.parse_args()
-    if not TARGET.is_absolute() or TARGET.resolve() == SOURCE:
+    if not CONFIG.is_absolute() or not TARGET.is_absolute() or TARGET.resolve() == SOURCE:
         raise SystemExit('请使用独立的绝对路径作为 XDG_DATA_HOME')
-    with tempfile.TemporaryDirectory(prefix='mist-runner-') as temp:
+    with tempfile.TemporaryDirectory(prefix='mist-install-') as temp:
         stage = Path(temp)
+        changes = native_style.prepare(stage, TARGET, CONFIG, args)
+        personal = SOURCE
+        settings = Path('mist/settings')
+        sources = {part: SOURCE/part for part in PARTS}
+        sources[settings] = stage/settings
+        sources[Path('applications/mist-settings.desktop')] = SOURCE.parent/'style/mist-settings.desktop'
         if not args.remove:
+            personal = preferences.install_source(SOURCE, stage, CONFIG)
+            for part in PARTS:
+                if part.is_relative_to(preferences.DESKTOP):
+                    sources[part] = personal/part
+            for name in (SOURCE.parent/'style/settings.files').read_text().splitlines():
+                path = stage/settings/name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(SOURCE.parent/name, path)
             ice_cursors(stage)
             runner_style(stage)
             location = str(TARGET).replace('%', '%%').replace('$', '$$')
             for service in SERVICES:
                 unit = (SOURCE/service).read_text()
                 (stage/service).write_text(unit.replace("@DATA@", location))
-        sources = {part: SOURCE/part for part in PARTS}
         sources.update({part: stage/part for part in (RUNNER, DROP_IN, CURSOR, *SERVICES)})
         if not args.remove:
             sources.update(tela_icons(stage, args.check))
-        install(args, sources)
-
-
-def install(args, sources):
-    link = cursor_link(args.remove)
-    changed=[]
-    for part,src in sources.items():
-        dst = TARGET/part
-        if not args.remove and (not src.exists() or src.is_symlink()):
-            raise SystemExit(f'安装包不完整 {part}')
-        if dst.is_symlink():
-            raise SystemExit(f'请先检查目标软链接 {dst}')
+        changes.update({TARGET / part: None if args.remove else src for part,src in sources.items()})
+        changes.update(legacy.migration(TARGET, CONFIG, stage))
+        desktop.settings(CONFIG, stage, changes, args.remove)
+        desktop.links(CONFIG, TARGET, stage, changes, args.remove)
         if args.remove:
-            if dst.exists():
-                changed.append(part)
-        elif not same(src,dst):
-            changed.append(part)
+            changes.update(resize_defaults.prepare(TARGET, stage, False))
+        link = cursor_link(args.remove)
+        if link:
+            changes[link] = None if args.remove else stage/'cursor-link'
+            if not args.remove:
+                changes[link].symlink_to(TARGET/CURSOR, target_is_directory=True)
+        profiles, retained = konsole.prepare(personal, TARGET, stage, args.remove)
+        changes.update(profiles)
+        install(args, changes, retained)
+
+
+def pending(changes):
+    for dst, src in changes.items():
+        if dst.is_symlink() and dst != Path.home()/'.icons'/CURSOR.name and not (
+                dst.parent == CONFIG/'systemd/user/graphical-session.target.wants'):
+            raise SystemExit(f'请先检查目标软链接 {dst}')
+        if src is None:
+            if dst.exists() or dst.is_symlink():
+                yield dst, src
+        elif not src.exists() and not src.is_symlink():
+            raise SystemExit(f'安装包不完整 {src}')
+        elif not same(src, dst):
+            yield dst, src
+
+
+def backup_path(backup, path):
+    if path.is_relative_to(TARGET):
+        return backup / path.relative_to(TARGET)
+    if path.is_relative_to(CONFIG):
+        return backup / '_config' / path.relative_to(CONFIG)
+    return backup / '_home' / path.relative_to(Path.home())
+
+
+def commit(plan, retained=()):
+    backup = TARGET/'mist-backups'/datetime.now().strftime('%Y%m%d-%H%M%S-%f')
+    if plan and retained:
+        backup.mkdir(mode=0o700, parents=True)
+        for path in retained:
+            copy = backup_path(backup, path)
+            copy.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path, copy)
+            print('保留个人配置', path)
+    saved, placed = [], []
+    try:
+        for dst, src in plan:
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            # Stage on the target filesystem. Never truncate a mapped Qt library.
+            with tempfile.TemporaryDirectory(dir=dst.parent, prefix='.mist-') as temp:
+                new = Path(temp)/dst.name
+                if src is not None:
+                    if src.is_symlink():
+                        new.symlink_to(src.readlink())
+                    elif src.is_dir():
+                        shutil.copytree(src, new, symlinks=True)
+                    else:
+                        shutil.copy2(src, new)
+                if dst.exists() or dst.is_symlink():
+                    old = backup_path(backup, dst)
+                    backup.mkdir(mode=0o700, parents=True, exist_ok=True)
+                    old.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.move(dst, old)
+                    saved.append((dst, old))
+                if src is not None:
+                    new.rename(dst)
+                    placed.append(dst)
+    except BaseException:
+        for dst in reversed(placed):
+            if dst.is_symlink() or dst.is_file():
+                dst.unlink()
+            else:
+                shutil.rmtree(dst)
+        for dst, old in reversed(saved):
+            shutil.move(old, dst)
+        raise
+    if saved or (plan and retained):
+        print('已保留原文件', backup)
+
+
+def install(args, changes, retained):
+    plan = list(pending(changes))
     if args.check:
-        if changed or link:
-            issues = changed + ([link] if link else [])
-            raise SystemExit('缺少或有差异的组件\n' + '\n'.join(map(str,issues)))
-        print(f'已核对 {len(sources)} 个组件（含冰璃指针）和 Tela 图标')
+        if plan:
+            raise SystemExit('缺少或有差异的组件\n' + '\n'.join(str(dst) for dst, _ in plan))
+        print('已核对雾璃组件、原生 Qt 插件、同步服务和 Tela 图标')
         return
-    if not changed and not link:
+    live = desktop.live()
+    if live and args.remove and plan:
+        desktop.stop()
+    try:
+        commit(plan, retained)
+    except BaseException:
+        if live and args.remove and plan:
+            desktop.activate(False)
+        raise
+    if live:
+        desktop.activate(args.remove)
+        if args.remove and any(dst.parent == TARGET / 'applications' for dst, _ in plan):
+            subprocess.run(['kbuildsycoca6'], check=False)
+        if any(dst == CONFIG/'kdedefaults/kwinrc' for dst, _ in plan):
+            desktop.session.reload_blur()
+    if not plan:
         print('无需变更')
         return
-    TARGET.mkdir(parents=True,exist_ok=True)
-    saved=[]
-    placed=[]
-    with tempfile.TemporaryDirectory(prefix='.mist-',dir=TARGET) as temp:
-        if not args.remove:
-            for part in changed:
-                dst = Path(temp)/part
-                dst.parent.mkdir(parents=True,exist_ok=True)
-                src = sources[part]
-                if src.is_dir():
-                    shutil.copytree(src, dst, symlinks=True)
-                else:
-                    shutil.copy2(src, dst)
-        backup = TARGET/'mist-backups'/datetime.now().strftime('%Y%m%d-%H%M%S-%f')
-        try:
-            for part in changed:
-                dst = TARGET/part
-                dst.parent.mkdir(parents=True,exist_ok=True)
-                if dst.exists():
-                    old = backup/part
-                    old.parent.mkdir(parents=True,exist_ok=True)
-                    dst.rename(old)
-                    saved.append(part)
-                if not args.remove:
-                    (Path(temp)/part).rename(dst)
-                    placed.append(part)
-            # Update the compatibility link last so a failure rolls back the files.
-            if link:
-                if args.remove:
-                    link.unlink()
-                else:
-                    link.parent.mkdir(parents=True, exist_ok=True)
-                    link.symlink_to(TARGET / CURSOR, target_is_directory=True)
-        except BaseException:
-            for part in reversed(placed):
-                (TARGET/part).rename(Path(temp)/part)
-            for part in reversed(saved):
-                (backup/part).rename(TARGET/part)
-            raise
-    if saved:
-        print('已保留原文件', backup)
-    if placed:
-        print(f'已安装 {len(placed)} 个组件到 {TARGET}')
-    if link:
-        print('已移除冰璃兼容链接' if args.remove else '已建立冰璃兼容链接', link)
-    if RUNNER in changed or DROP_IN in changed:
-        print('下次登录时更新 KRunner 样式，立即刷新可执行 systemctl --user daemon-reload && systemctl --user restart plasma-krunner.service')
-    print('当前全局主题和桌面布局未改动')
+    print('已卸载雾璃，保留共享图标和桌面布局。' if args.remove else
+          '已安装雾璃和原生 Qt 样式，未重建桌面布局。')
+    print('重新登录后，所有应用和桌面组件将使用更新后的设置。')
 
 
 if __name__ == '__main__':

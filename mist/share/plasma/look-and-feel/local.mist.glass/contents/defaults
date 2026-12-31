@@ -1,5 +1,5 @@
 [kdeglobals][KDE]
-widgetStyle=Breeze
+widgetStyle=Mist
 
 [kdeglobals][General]
 ColorScheme=BreezeDark
@@ -20,8 +20,7 @@ BlurStrength=6
 LayoutName=local.mist.switcher
 
 [kwinrc][org.kde.kdecoration2]
-library=org.kde.kwin.aurorae
-theme=local.mist.window
+library=local.mist.frame
 
 [ksplashrc][KSplash]
 Theme=local.mist.glass

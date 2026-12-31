@@ -1,7 +1,7 @@
 [General]
 Description=MistGlassDark
 Blur=true
-Opacity=0.6
+Opacity=0.55
 
 [Background]
 Color=17,28,43
