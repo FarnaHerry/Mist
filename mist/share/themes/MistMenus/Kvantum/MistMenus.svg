@@ -1,0 +1,270 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="512">
+<rect id="glass-normal" width="32" height="32" fill="#edf7ff" fill-opacity="1"/>
+<rect id="rail-normal" x="44" width="8" height="30" rx="4" fill="#132940" fill-opacity="0.32"/>
+<rect id="rail-focused" x="54" width="8" height="30" rx="4" fill="#132940" fill-opacity="0.44"/>
+<rect id="rail-pressed" x="64" width="8" height="30" rx="4" fill="#132940" fill-opacity="0.56"/>
+<g transform="translate(0 32)" fill="#132940" fill-opacity="0">
+  <path id="tool-normal" d="M6 6h12v12H6Z"/>
+  <path id="tool-normal-top" d="M6 0h12v6H6Z"/>
+  <path id="tool-normal-bottom" d="M6 18h12v6H6Z"/>
+  <path id="tool-normal-left" d="M0 6h6v12H0Z"/>
+  <path id="tool-normal-right" d="M18 6h6v12h-6Z"/>
+  <path id="tool-normal-topleft" d="M0 6A6 6 0 0 1 6 0V6Z"/>
+  <path id="tool-normal-topright" d="M18 0A6 6 0 0 1 24 6H18Z"/>
+  <path id="tool-normal-bottomleft" d="M0 18A6 6 0 0 0 6 24V18Z"/>
+  <path id="tool-normal-bottomright" d="M18 24A6 6 0 0 0 24 18H18Z"/>
+</g>
+<g transform="translate(32 32)" fill="#005a96" fill-opacity="0.19">
+  <path id="tool-focused" d="M6 6h12v12H6Z"/>
+  <path id="tool-focused-top" d="M6 0h12v6H6Z"/>
+  <path id="tool-focused-bottom" d="M6 18h12v6H6Z"/>
+  <path id="tool-focused-left" d="M0 6h6v12H0Z"/>
+  <path id="tool-focused-right" d="M18 6h6v12h-6Z"/>
+  <path id="tool-focused-topleft" d="M0 6A6 6 0 0 1 6 0V6Z"/>
+  <path id="tool-focused-topright" d="M18 0A6 6 0 0 1 24 6H18Z"/>
+  <path id="tool-focused-bottomleft" d="M0 18A6 6 0 0 0 6 24V18Z"/>
+  <path id="tool-focused-bottomright" d="M18 24A6 6 0 0 0 24 18H18Z"/>
+</g>
+<g transform="translate(64 32)" fill="#81c0ed" fill-opacity="0.88">
+  <path id="tool-pressed" d="M6 6h12v12H6Z"/>
+  <path id="tool-pressed-top" d="M6 0h12v6H6Z"/>
+  <path id="tool-pressed-bottom" d="M6 18h12v6H6Z"/>
+  <path id="tool-pressed-left" d="M0 6h6v12H0Z"/>
+  <path id="tool-pressed-right" d="M18 6h6v12h-6Z"/>
+  <path id="tool-pressed-topleft" d="M0 6A6 6 0 0 1 6 0V6Z"/>
+  <path id="tool-pressed-topright" d="M18 0A6 6 0 0 1 24 6H18Z"/>
+  <path id="tool-pressed-bottomleft" d="M0 18A6 6 0 0 0 6 24V18Z"/>
+  <path id="tool-pressed-bottomright" d="M18 24A6 6 0 0 0 24 18H18Z"/>
+</g>
+<g transform="translate(96 32)" fill="#81c0ed" fill-opacity="0.85">
+  <path id="tool-toggled" d="M6 6h12v12H6Z"/>
+  <path id="tool-toggled-top" d="M6 0h12v6H6Z"/>
+  <path id="tool-toggled-bottom" d="M6 18h12v6H6Z"/>
+  <path id="tool-toggled-left" d="M0 6h6v12H0Z"/>
+  <path id="tool-toggled-right" d="M18 6h6v12h-6Z"/>
+  <path id="tool-toggled-topleft" d="M0 6A6 6 0 0 1 6 0V6Z"/>
+  <path id="tool-toggled-topright" d="M18 0A6 6 0 0 1 24 6H18Z"/>
+  <path id="tool-toggled-bottomleft" d="M0 18A6 6 0 0 0 6 24V18Z"/>
+  <path id="tool-toggled-bottomright" d="M18 24A6 6 0 0 0 24 18H18Z"/>
+</g>
+<g transform="translate(0 64)" fill="#ffffff" fill-opacity="0.62">
+  <path id="field-normal" d="M6 6h12v12H6Z"/>
+  <path id="field-normal-top" d="M6 0h12v6H6Z"/>
+  <path id="field-normal-bottom" d="M6 18h12v6H6Z"/>
+  <path id="field-normal-left" d="M0 6h6v12H0Z"/>
+  <path id="field-normal-right" d="M18 6h6v12h-6Z"/>
+  <path id="field-normal-topleft" d="M0 6A6 6 0 0 1 6 0V6Z"/>
+  <path id="field-normal-topright" d="M18 0A6 6 0 0 1 24 6H18Z"/>
+  <path id="field-normal-bottomleft" d="M0 18A6 6 0 0 0 6 24V18Z"/>
+  <path id="field-normal-bottomright" d="M18 24A6 6 0 0 0 24 18H18Z"/>
+</g>
+<g transform="translate(32 64)" fill="#005a96" fill-opacity="0.19">
+  <path id="field-focused" d="M6 6h12v12H6Z"/>
+  <path id="field-focused-top" d="M6 0h12v6H6Z"/>
+  <path id="field-focused-bottom" d="M6 18h12v6H6Z"/>
+  <path id="field-focused-left" d="M0 6h6v12H0Z"/>
+  <path id="field-focused-right" d="M18 6h6v12h-6Z"/>
+  <path id="field-focused-topleft" d="M0 6A6 6 0 0 1 6 0V6Z"/>
+  <path id="field-focused-topright" d="M18 0A6 6 0 0 1 24 6H18Z"/>
+  <path id="field-focused-bottomleft" d="M0 18A6 6 0 0 0 6 24V18Z"/>
+  <path id="field-focused-bottomright" d="M18 24A6 6 0 0 0 24 18H18Z"/>
+</g>
+<g transform="translate(64 64)" fill="#81c0ed" fill-opacity="0.88">
+  <path id="field-pressed" d="M6 6h12v12H6Z"/>
+  <path id="field-pressed-top" d="M6 0h12v6H6Z"/>
+  <path id="field-pressed-bottom" d="M6 18h12v6H6Z"/>
+  <path id="field-pressed-left" d="M0 6h6v12H0Z"/>
+  <path id="field-pressed-right" d="M18 6h6v12h-6Z"/>
+  <path id="field-pressed-topleft" d="M0 6A6 6 0 0 1 6 0V6Z"/>
+  <path id="field-pressed-topright" d="M18 0A6 6 0 0 1 24 6H18Z"/>
+  <path id="field-pressed-bottomleft" d="M0 18A6 6 0 0 0 6 24V18Z"/>
+  <path id="field-pressed-bottomright" d="M18 24A6 6 0 0 0 24 18H18Z"/>
+</g>
+<g transform="translate(96 64)" fill="#81c0ed" fill-opacity="0.85">
+  <path id="field-toggled" d="M6 6h12v12H6Z"/>
+  <path id="field-toggled-top" d="M6 0h12v6H6Z"/>
+  <path id="field-toggled-bottom" d="M6 18h12v6H6Z"/>
+  <path id="field-toggled-left" d="M0 6h6v12H0Z"/>
+  <path id="field-toggled-right" d="M18 6h6v12h-6Z"/>
+  <path id="field-toggled-topleft" d="M0 6A6 6 0 0 1 6 0V6Z"/>
+  <path id="field-toggled-topright" d="M18 0A6 6 0 0 1 24 6H18Z"/>
+  <path id="field-toggled-bottomleft" d="M0 18A6 6 0 0 0 6 24V18Z"/>
+  <path id="field-toggled-bottomright" d="M18 24A6 6 0 0 0 24 18H18Z"/>
+</g>
+<g transform="translate(0 96)" fill="#132940" fill-opacity="0.11">
+  <path id="key-normal" d="M6 6h12v12H6Z"/>
+  <path id="key-normal-top" d="M6 0h12v6H6Z"/>
+  <path id="key-normal-bottom" d="M6 18h12v6H6Z"/>
+  <path id="key-normal-left" d="M0 6h6v12H0Z"/>
+  <path id="key-normal-right" d="M18 6h6v12h-6Z"/>
+  <path id="key-normal-topleft" d="M0 6A6 6 0 0 1 6 0V6Z"/>
+  <path id="key-normal-topright" d="M18 0A6 6 0 0 1 24 6H18Z"/>
+  <path id="key-normal-bottomleft" d="M0 18A6 6 0 0 0 6 24V18Z"/>
+  <path id="key-normal-bottomright" d="M18 24A6 6 0 0 0 24 18H18Z"/>
+</g>
+<g transform="translate(32 96)" fill="#005a96" fill-opacity="0.19">
+  <path id="key-focused" d="M6 6h12v12H6Z"/>
+  <path id="key-focused-top" d="M6 0h12v6H6Z"/>
+  <path id="key-focused-bottom" d="M6 18h12v6H6Z"/>
+  <path id="key-focused-left" d="M0 6h6v12H0Z"/>
+  <path id="key-focused-right" d="M18 6h6v12h-6Z"/>
+  <path id="key-focused-topleft" d="M0 6A6 6 0 0 1 6 0V6Z"/>
+  <path id="key-focused-topright" d="M18 0A6 6 0 0 1 24 6H18Z"/>
+  <path id="key-focused-bottomleft" d="M0 18A6 6 0 0 0 6 24V18Z"/>
+  <path id="key-focused-bottomright" d="M18 24A6 6 0 0 0 24 18H18Z"/>
+</g>
+<g transform="translate(64 96)" fill="#81c0ed" fill-opacity="0.88">
+  <path id="key-pressed" d="M6 6h12v12H6Z"/>
+  <path id="key-pressed-top" d="M6 0h12v6H6Z"/>
+  <path id="key-pressed-bottom" d="M6 18h12v6H6Z"/>
+  <path id="key-pressed-left" d="M0 6h6v12H0Z"/>
+  <path id="key-pressed-right" d="M18 6h6v12h-6Z"/>
+  <path id="key-pressed-topleft" d="M0 6A6 6 0 0 1 6 0V6Z"/>
+  <path id="key-pressed-topright" d="M18 0A6 6 0 0 1 24 6H18Z"/>
+  <path id="key-pressed-bottomleft" d="M0 18A6 6 0 0 0 6 24V18Z"/>
+  <path id="key-pressed-bottomright" d="M18 24A6 6 0 0 0 24 18H18Z"/>
+</g>
+<g transform="translate(96 96)" fill="#81c0ed" fill-opacity="0.85">
+  <path id="key-toggled" d="M6 6h12v12H6Z"/>
+  <path id="key-toggled-top" d="M6 0h12v6H6Z"/>
+  <path id="key-toggled-bottom" d="M6 18h12v6H6Z"/>
+  <path id="key-toggled-left" d="M0 6h6v12H0Z"/>
+  <path id="key-toggled-right" d="M18 6h6v12h-6Z"/>
+  <path id="key-toggled-topleft" d="M0 6A6 6 0 0 1 6 0V6Z"/>
+  <path id="key-toggled-topright" d="M18 0A6 6 0 0 1 24 6H18Z"/>
+  <path id="key-toggled-bottomleft" d="M0 18A6 6 0 0 0 6 24V18Z"/>
+  <path id="key-toggled-bottomright" d="M18 24A6 6 0 0 0 24 18H18Z"/>
+</g>
+<g transform="translate(0 128)" fill="#edf7ff" fill-opacity="0.74">
+  <path id="popup-normal" d="M6 6h12v12H6Z"/>
+  <path id="popup-normal-top" d="M6 0h12v6H6Z"/>
+  <path id="popup-normal-bottom" d="M6 18h12v6H6Z"/>
+  <path id="popup-normal-left" d="M0 6h6v12H0Z"/>
+  <path id="popup-normal-right" d="M18 6h6v12h-6Z"/>
+  <path id="popup-normal-topleft" d="M0 6A6 6 0 0 1 6 0V6Z"/>
+  <path id="popup-normal-topright" d="M18 0A6 6 0 0 1 24 6H18Z"/>
+  <path id="popup-normal-bottomleft" d="M0 18A6 6 0 0 0 6 24V18Z"/>
+  <path id="popup-normal-bottomright" d="M18 24A6 6 0 0 0 24 18H18Z"/>
+</g>
+<g transform="translate(32 128)" fill="#005a96" fill-opacity="0.19">
+  <path id="popup-focused" d="M6 6h12v12H6Z"/>
+  <path id="popup-focused-top" d="M6 0h12v6H6Z"/>
+  <path id="popup-focused-bottom" d="M6 18h12v6H6Z"/>
+  <path id="popup-focused-left" d="M0 6h6v12H0Z"/>
+  <path id="popup-focused-right" d="M18 6h6v12h-6Z"/>
+  <path id="popup-focused-topleft" d="M0 6A6 6 0 0 1 6 0V6Z"/>
+  <path id="popup-focused-topright" d="M18 0A6 6 0 0 1 24 6H18Z"/>
+  <path id="popup-focused-bottomleft" d="M0 18A6 6 0 0 0 6 24V18Z"/>
+  <path id="popup-focused-bottomright" d="M18 24A6 6 0 0 0 24 18H18Z"/>
+</g>
+<g transform="translate(64 128)" fill="#81c0ed" fill-opacity="0.88">
+  <path id="popup-pressed" d="M6 6h12v12H6Z"/>
+  <path id="popup-pressed-top" d="M6 0h12v6H6Z"/>
+  <path id="popup-pressed-bottom" d="M6 18h12v6H6Z"/>
+  <path id="popup-pressed-left" d="M0 6h6v12H0Z"/>
+  <path id="popup-pressed-right" d="M18 6h6v12h-6Z"/>
+  <path id="popup-pressed-topleft" d="M0 6A6 6 0 0 1 6 0V6Z"/>
+  <path id="popup-pressed-topright" d="M18 0A6 6 0 0 1 24 6H18Z"/>
+  <path id="popup-pressed-bottomleft" d="M0 18A6 6 0 0 0 6 24V18Z"/>
+  <path id="popup-pressed-bottomright" d="M18 24A6 6 0 0 0 24 18H18Z"/>
+</g>
+<g transform="translate(96 128)" fill="#81c0ed" fill-opacity="0.85">
+  <path id="popup-toggled" d="M6 6h12v12H6Z"/>
+  <path id="popup-toggled-top" d="M6 0h12v6H6Z"/>
+  <path id="popup-toggled-bottom" d="M6 18h12v6H6Z"/>
+  <path id="popup-toggled-left" d="M0 6h6v12H0Z"/>
+  <path id="popup-toggled-right" d="M18 6h6v12h-6Z"/>
+  <path id="popup-toggled-topleft" d="M0 6A6 6 0 0 1 6 0V6Z"/>
+  <path id="popup-toggled-topright" d="M18 0A6 6 0 0 1 24 6H18Z"/>
+  <path id="popup-toggled-bottomleft" d="M0 18A6 6 0 0 0 6 24V18Z"/>
+  <path id="popup-toggled-bottomright" d="M18 24A6 6 0 0 0 24 18H18Z"/>
+</g>
+<g transform="translate(0 160)" fill="#edf7ff" fill-opacity="0.92">
+  <path id="tooltip-normal" d="M6 6h12v12H6Z"/>
+  <path id="tooltip-normal-top" d="M6 0h12v6H6Z"/>
+  <path id="tooltip-normal-bottom" d="M6 18h12v6H6Z"/>
+  <path id="tooltip-normal-left" d="M0 6h6v12H0Z"/>
+  <path id="tooltip-normal-right" d="M18 6h6v12h-6Z"/>
+  <path id="tooltip-normal-topleft" d="M0 6A6 6 0 0 1 6 0V6Z"/>
+  <path id="tooltip-normal-topright" d="M18 0A6 6 0 0 1 24 6H18Z"/>
+  <path id="tooltip-normal-bottomleft" d="M0 18A6 6 0 0 0 6 24V18Z"/>
+  <path id="tooltip-normal-bottomright" d="M18 24A6 6 0 0 0 24 18H18Z"/>
+</g>
+<g transform="translate(32 160)" fill="#005a96" fill-opacity="0.19">
+  <path id="tooltip-focused" d="M6 6h12v12H6Z"/>
+  <path id="tooltip-focused-top" d="M6 0h12v6H6Z"/>
+  <path id="tooltip-focused-bottom" d="M6 18h12v6H6Z"/>
+  <path id="tooltip-focused-left" d="M0 6h6v12H0Z"/>
+  <path id="tooltip-focused-right" d="M18 6h6v12h-6Z"/>
+  <path id="tooltip-focused-topleft" d="M0 6A6 6 0 0 1 6 0V6Z"/>
+  <path id="tooltip-focused-topright" d="M18 0A6 6 0 0 1 24 6H18Z"/>
+  <path id="tooltip-focused-bottomleft" d="M0 18A6 6 0 0 0 6 24V18Z"/>
+  <path id="tooltip-focused-bottomright" d="M18 24A6 6 0 0 0 24 18H18Z"/>
+</g>
+<g transform="translate(64 160)" fill="#81c0ed" fill-opacity="0.88">
+  <path id="tooltip-pressed" d="M6 6h12v12H6Z"/>
+  <path id="tooltip-pressed-top" d="M6 0h12v6H6Z"/>
+  <path id="tooltip-pressed-bottom" d="M6 18h12v6H6Z"/>
+  <path id="tooltip-pressed-left" d="M0 6h6v12H0Z"/>
+  <path id="tooltip-pressed-right" d="M18 6h6v12h-6Z"/>
+  <path id="tooltip-pressed-topleft" d="M0 6A6 6 0 0 1 6 0V6Z"/>
+  <path id="tooltip-pressed-topright" d="M18 0A6 6 0 0 1 24 6H18Z"/>
+  <path id="tooltip-pressed-bottomleft" d="M0 18A6 6 0 0 0 6 24V18Z"/>
+  <path id="tooltip-pressed-bottomright" d="M18 24A6 6 0 0 0 24 18H18Z"/>
+</g>
+<g transform="translate(96 160)" fill="#81c0ed" fill-opacity="0.85">
+  <path id="tooltip-toggled" d="M6 6h12v12H6Z"/>
+  <path id="tooltip-toggled-top" d="M6 0h12v6H6Z"/>
+  <path id="tooltip-toggled-bottom" d="M6 18h12v6H6Z"/>
+  <path id="tooltip-toggled-left" d="M0 6h6v12H0Z"/>
+  <path id="tooltip-toggled-right" d="M18 6h6v12h-6Z"/>
+  <path id="tooltip-toggled-topleft" d="M0 6A6 6 0 0 1 6 0V6Z"/>
+  <path id="tooltip-toggled-topright" d="M18 0A6 6 0 0 1 24 6H18Z"/>
+  <path id="tooltip-toggled-bottomleft" d="M0 18A6 6 0 0 0 6 24V18Z"/>
+  <path id="tooltip-toggled-bottomright" d="M18 24A6 6 0 0 0 24 18H18Z"/>
+</g>
+<g transform="translate(0 192)" fill="#132940" fill-opacity="0">
+  <path id="item-normal" d="M6 6h12v12H6Z"/>
+  <path id="item-normal-top" d="M6 0h12v6H6Z"/>
+  <path id="item-normal-bottom" d="M6 18h12v6H6Z"/>
+  <path id="item-normal-left" d="M0 6h6v12H0Z"/>
+  <path id="item-normal-right" d="M18 6h6v12h-6Z"/>
+  <path id="item-normal-topleft" d="M0 6A6 6 0 0 1 6 0V6Z"/>
+  <path id="item-normal-topright" d="M18 0A6 6 0 0 1 24 6H18Z"/>
+  <path id="item-normal-bottomleft" d="M0 18A6 6 0 0 0 6 24V18Z"/>
+  <path id="item-normal-bottomright" d="M18 24A6 6 0 0 0 24 18H18Z"/>
+</g>
+<g transform="translate(32 192)" fill="#005a96" fill-opacity="0.19">
+  <path id="item-focused" d="M6 6h12v12H6Z"/>
+  <path id="item-focused-top" d="M6 0h12v6H6Z"/>
+  <path id="item-focused-bottom" d="M6 18h12v6H6Z"/>
+  <path id="item-focused-left" d="M0 6h6v12H0Z"/>
+  <path id="item-focused-right" d="M18 6h6v12h-6Z"/>
+  <path id="item-focused-topleft" d="M0 6A6 6 0 0 1 6 0V6Z"/>
+  <path id="item-focused-topright" d="M18 0A6 6 0 0 1 24 6H18Z"/>
+  <path id="item-focused-bottomleft" d="M0 18A6 6 0 0 0 6 24V18Z"/>
+  <path id="item-focused-bottomright" d="M18 24A6 6 0 0 0 24 18H18Z"/>
+</g>
+<g transform="translate(64 192)" fill="#81c0ed" fill-opacity="0.88">
+  <path id="item-pressed" d="M6 6h12v12H6Z"/>
+  <path id="item-pressed-top" d="M6 0h12v6H6Z"/>
+  <path id="item-pressed-bottom" d="M6 18h12v6H6Z"/>
+  <path id="item-pressed-left" d="M0 6h6v12H0Z"/>
+  <path id="item-pressed-right" d="M18 6h6v12h-6Z"/>
+  <path id="item-pressed-topleft" d="M0 6A6 6 0 0 1 6 0V6Z"/>
+  <path id="item-pressed-topright" d="M18 0A6 6 0 0 1 24 6H18Z"/>
+  <path id="item-pressed-bottomleft" d="M0 18A6 6 0 0 0 6 24V18Z"/>
+  <path id="item-pressed-bottomright" d="M18 24A6 6 0 0 0 24 18H18Z"/>
+</g>
+<g transform="translate(96 192)" fill="#81c0ed" fill-opacity="0.85">
+  <path id="item-toggled" d="M6 6h12v12H6Z"/>
+  <path id="item-toggled-top" d="M6 0h12v6H6Z"/>
+  <path id="item-toggled-bottom" d="M6 18h12v6H6Z"/>
+  <path id="item-toggled-left" d="M0 6h6v12H0Z"/>
+  <path id="item-toggled-right" d="M18 6h6v12h-6Z"/>
+  <path id="item-toggled-topleft" d="M0 6A6 6 0 0 1 6 0V6Z"/>
+  <path id="item-toggled-topright" d="M18 0A6 6 0 0 1 24 6H18Z"/>
+  <path id="item-toggled-bottomleft" d="M0 18A6 6 0 0 0 6 24V18Z"/>
+  <path id="item-toggled-bottomright" d="M18 24A6 6 0 0 0 24 18H18Z"/>
+</g>
+</svg>

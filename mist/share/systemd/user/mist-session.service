@@ -1,0 +1,6 @@
+[Unit]
+Description=Update Mist session visuals
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 "@DATA@/mist/session.py" --notify

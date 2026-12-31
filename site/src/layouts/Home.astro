@@ -1,0 +1,128 @@
+---
+import '../styles/site.css';
+import night from '../../../mist/share/wallpapers/MistTide/contents/images_dark/1536x1024.png?url';
+import day from '../../../mist/share/wallpapers/MistTide/contents/images/1536x1024.png?url';
+import desktopDark from '../../../mist/share/plasma/look-and-feel/local.mist.glass/contents/previews/fullscreenpreview.jpg?url';
+import desktopLight from '../../../mist/share/plasma/look-and-feel/local.mist.light/contents/previews/fullscreenpreview.jpg?url';
+import switchDark from '../../../mist/previews/session/switch-dark.webp?url';
+import switchLight from '../../../mist/previews/session/switch-light.webp?url';
+import dolphinDark from '../../../mist/previews/dolphin-dark.png?url';
+import dolphinLight from '../../../mist/previews/dolphin-light.png?url';
+import termDark from '../../../mist/previews/apps/darkterminal.webp?url';
+import termLight from '../../../mist/previews/apps/lightterminal.webp?url';
+interface Props { lang: 'zh-CN' | 'en' }
+const {lang} = Astro.props;
+const zh = lang === 'zh-CN';
+const t = (cn:string, en:string) => zh ? cn : en;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+const repo = 'https://github.com/FarnaHerry/Mist';
+const release = repo+'/releases/tag/v0.1.0';
+const download = repo+'/releases/download/v0.1.0/Mist-0.1.0.zip';
+const guide = repo+'/blob/main/'+t('README.md','README.en.md');
+const description = t('为 KDE Plasma 6 设计的玻璃主题。三段悬浮顶栏、居中应用坞，以及随明暗切换的松屿壁纸。','A glass theme for KDE Plasma 6 with floating panels, a centered dock and matching day and night wallpapers.');
+const views = [
+  [t('桌面布局','Desktop'),desktopDark,desktopLight,t('启动器、时钟和系统托盘分居顶栏三段。悬停底部应用坞，图标轻轻上浮。','Three floating panels separate the launcher, clock and system tray. Dock icons lift on hover.')],
+  [t('窗口切换','Alt + Tab'),switchDark,switchLight,t('按 Alt + Tab 浏览实时缩略图。高亮边框和短线标出当前窗口。','Press Alt + Tab for live thumbnails. A fine outline and a short bar mark the selected window.')],
+  [t('文件管理器','Dolphin'),dolphinDark,dolphinLight,t('可选的 Kvantum 样式让文件区、工具栏和侧栏共享一层磨砂背景。','An optional Kvantum style places the toolbar, sidebar and files on a single frosted surface.')],
+  [t('终端','Konsole'),termDark,termLight,t('Konsole 配色方案保留清晰的文字，背景模糊交由 KWin 处理。','Konsole keeps text crisp while KWin blurs the desktop behind it.')]
+];
+const command = 'unzip Mist-0.1.0.zip\ncd Mist-0.1.0/mist\npython3 install.py\npython3 install.py --check';
+---
+<!doctype html>
+<html lang={lang} data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{t('雾璃 Mist · KDE Plasma 6 玻璃主题','Mist · Glass theme for KDE Plasma 6')}</title>
+  <meta name="description" content={description} />
+  <meta property="og:image" content={new URL(desktopDark,Astro.site).href} />
+  <link rel="canonical" href={Astro.url.href} />
+  <link rel="alternate" hreflang="zh-CN" href={new URL(base,Astro.site).href} />
+  <link rel="alternate" hreflang="en" href={new URL(base+'en/',Astro.site).href} />
+  <link rel="icon" href={base+'mark.svg'} />
+</head>
+<body>
+  <main>
+    <section class="hero" id="home">
+      <img class="sea" src={night} alt="" fetchpriority="high" />
+      <img class="sea sunlit" src={day} alt="" fetchpriority="low" />
+      <header>
+        <a class="brand" href="#home"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12.5 12.5H7A5.5 5.5 0 1 1 12.5 7ZM15.5 12.5V7a5.5 5.5 0 1 1 5.5 5.5ZM15.5 15.5H21a5.5 5.5 0 1 1-5.5 5.5ZM12.5 15.5V21a5.5 5.5 0 1 1-5.5-5.5Z"/></svg>Mist</a>
+        <nav><a href="#preview">{t('实机预览','Preview')}</a><a href="#install">{t('安装','Install')}</a><a href={release}>{t('版本记录','Releases')}</a></nav>
+        <a class="language" href={zh?base+'en/':base} hreflang={zh?'en':'zh-CN'}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg>{t('English','简体中文')}</a>
+      </header>
+      <div class="center">
+        <p class="overline">KDE PLASMA 6</p>
+        <h1>{t('雾璃','Mist')}</h1>
+        <p class="subtitle">{t('为 KDE Plasma 6 设计的玻璃桌面主题','A glass desktop theme for KDE Plasma 6')}</p>
+        <div class="actions">
+          <a class="primary" href={download}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>{t('下载','Download')} v0.1.0</a>
+          <a class="secondary" href={repo}>GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+      </div>
+      <div class="bottom">
+        <div class="modes" role="group" aria-label={t('切换预览配色','Preview color scheme')}>
+          <button data-mode="light" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>{t('晨光','Dawn')}</button>
+          <button data-mode="dark" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>{t('月夜','Moonlight')}</button>
+        </div>
+        <a class="down" href="#preview" aria-label={t('查看实机预览','See preview')}><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></a>
+      </div>
+    </section>
+    <section class="inside" id="preview">
+      <div class="row"><h2>{t('实机预览','On the desktop')}</h2><button class="toggle" data-alt={t('深色','Dark')}>{t('浅色','Light')}</button></div>
+      <div class="views" role="group" aria-label={t('选择画面','Select preview')}>
+        {views.map(([name],i)=><button aria-pressed={i===0?'true':'false'} data-view={i}>{name}</button>)}
+      </div>
+      <div aria-live="polite">
+        {views.map(([name,dark,light,desc],i)=><figure hidden={i!==0}>
+          <img loading="lazy" src={dark} data-dark={dark} data-light={light} alt={name} width="1560" height="1040"/>
+          <figcaption>{desc}</figcaption>
+        </figure>)}
+      </div>
+    </section>
+    <section class="inside install" id="install">
+      <div>
+        <h2>{t('安装雾璃','Install Mist')}</h2>
+        <p>{t('已在 Fedora 45、Plasma 6.8.4 和 Wayland 上测试。下载发行包后，在下载目录运行以下命令。','Tested on Fedora 45 with Plasma 6.8.4 and Wayland. Run the commands from your downloads folder.')}</p>
+        <a href={download}>{t('下载主题包','Download ZIP')} ↓</a> <a href={guide}>{t('完整安装指南','Full guide')} ↗</a>
+      </div>
+      <div>
+        <div class="code"><pre><code>{command}</code></pre><button id="copy" data-done={t('已复制','Copied')}>{t('复制','Copy')}</button></div>
+        <p>{t('在系统设置的「全局主题」中选择雾璃。只勾选「外观」可保留当前面板。勾选「桌面布局」会重建面板，建议先备份。','Choose Mist in Global Theme. Select Appearance only to keep your panels. Desktop Layout rebuilds the panels, so back them up first.')}</p>
+      </div>
+    </section>
+  </main>
+  <footer class="inside"><span>Mist · FarnaHerry</span><a href={repo+'/blob/main/NOTICE.md'}>{t('许可与署名','Licenses')}</a><a href={repo+'/issues'}>{t('反馈问题','Issues')} ↗</a></footer>
+  <script>
+    const root = document.documentElement;
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-mode]');
+    const toggle = document.querySelector<HTMLButtonElement>('.toggle')!;
+    const lightLabel = toggle.textContent;
+    function setMode(mode: string) {
+      root.dataset.theme = mode;
+      buttons.forEach(b => b.setAttribute('aria-pressed',String(b.dataset.mode === mode)));
+      document.querySelectorAll<HTMLImageElement>('figure img').forEach(img => img.src = img.dataset[mode]!);
+      toggle.textContent = mode==='dark' ? lightLabel : toggle.dataset.alt!;
+      try { localStorage.setItem('mist-appearance', mode) } catch {}
+    }
+    try { if (localStorage.getItem('mist-appearance') === 'light') setMode('light') } catch {}
+    buttons.forEach(btn => btn.onclick = () => setMode(btn.dataset.mode!));
+    toggle.onclick = () => setMode(root.dataset.theme === 'dark' ? 'light' : 'dark');
+    const views = document.querySelectorAll<HTMLButtonElement>('[data-view]');
+    views.forEach(btn => btn.onclick = () => {
+      views.forEach(b => b.setAttribute('aria-pressed',String(b===btn)));
+      document.querySelectorAll('figure').forEach((el,i) => el.hidden = String(i)!==btn.dataset.view);
+    });
+    const copy = document.querySelector<HTMLButtonElement>('#copy')!;
+    const label = copy.textContent;
+    copy.onclick = async () => {
+      const code = document.querySelector('code')!;
+      try {
+        await navigator.clipboard.writeText(code.textContent!);
+        copy.textContent = copy.dataset.done!;
+        setTimeout(()=> copy.textContent = label, 1400);
+      } catch { window.getSelection()?.selectAllChildren(code) }
+    };
+  </script>
+</body>
+</html>

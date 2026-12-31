@@ -1,0 +1,13 @@
+[Icon Theme]
+Name=Mist Session
+Comment=Session actions for the Plasma logout dialog
+Hidden=true
+Inherits=Tela-dark,breeze-dark,hicolor
+Directories=scalable/actions
+
+[scalable/actions]
+Size=48
+MinSize=16
+MaxSize=256
+Type=Scalable
+Context=Actions

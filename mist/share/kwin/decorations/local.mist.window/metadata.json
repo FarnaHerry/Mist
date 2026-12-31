@@ -1,0 +1,11 @@
+{
+    "KPackageStructure": "KWin/Decoration",
+    "KPlugin": {
+        "Id": "local.mist.window",
+        "Name": "Mist Glass",
+        "Name[zh_CN]": "雾璃",
+        "Description": "Soft glass window frame with centered titles",
+        "Version": "0.1",
+        "License": "GPL-3.0-or-later"
+    }
+}

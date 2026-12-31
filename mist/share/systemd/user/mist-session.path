@@ -1,0 +1,10 @@
+[Unit]
+Description=Follow the Plasma global theme for Mist session visuals
+PartOf=graphical-session.target
+Wants=mist-session.service
+
+[Path]
+PathChanged=%E/kdedefaults/package
+
+[Install]
+WantedBy=graphical-session.target

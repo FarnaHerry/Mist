@@ -1,0 +1,17 @@
+[Settings]
+FallbackTheme=default
+
+[AdaptiveTransparency]
+enabled=false
+
+[BlurBehindEffect]
+enabled=true
+
+[ContrastEffect]
+enabled=false
+
+[Wallpaper]
+defaultWallpaperTheme=MistTide
+defaultFileSuffix=.png
+defaultWidth=1536
+defaultHeight=1024

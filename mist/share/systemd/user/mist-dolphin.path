@@ -1,0 +1,10 @@
+[Unit]
+Description=Follow Plasma global theme changes for Mist applications
+PartOf=graphical-session.target
+Wants=mist-dolphin.service
+
+[Path]
+PathChanged=%E/kdedefaults/package
+
+[Install]
+WantedBy=graphical-session.target

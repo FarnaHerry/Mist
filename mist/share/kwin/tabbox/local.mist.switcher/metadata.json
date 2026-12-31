@@ -1,0 +1,12 @@
+{
+  "KPackageStructure": "KWin/WindowSwitcher",
+  "KPlugin": {
+    "Id": "local.mist.switcher",
+    "Name": "Mist · Windows",
+    "Name[zh_CN]": "雾璃 · 窗口",
+    "Description": "Live previews with rounded selection and a compact title strip",
+    "Icon": "preferences-system-windows-switcher-thumbnail-grid",
+    "License": "MIT"
+  },
+  "X-Plasma-API": "declarativeappletscript"
+}

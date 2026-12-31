@@ -1,0 +1,12 @@
+{
+  "KPlugin": {
+    "Id": "local.mist.glass",
+    "Name": "雾璃（深色）",
+    "Icon": "preferences-desktop-theme-global",
+    "Version": "0.1.0",
+    "License": "MIT"
+  },
+  "X-KDE-fallbackPackage": "org.kde.breeze.desktop",
+  "X-Plasma-APIVersion": "2",
+  "KPackageStructure": "Plasma/LookAndFeel"
+}

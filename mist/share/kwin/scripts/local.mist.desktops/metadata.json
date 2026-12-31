@@ -1,0 +1,13 @@
+{
+  "KPackageStructure": "KWin/Script",
+  "KPlugin": {
+    "Id": "local.mist.desktops",
+    "Name": "Mist · Desktop indicator",
+    "Name[zh_CN]": "雾璃 · 虚拟桌面提示",
+    "Description": "A brief position indicator while switching desktops in Mist",
+    "Icon": "preferences-desktop-virtual",
+    "License": "MIT",
+    "EnabledByDefault": true
+  },
+  "X-Plasma-API": "declarativescript"
+}

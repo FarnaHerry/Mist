@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.qmlc
+*.jsc
+*.bak
+/site/node_modules/
+/site/.astro/
+/site/dist/
+/site/.env*
