@@ -33,7 +33,7 @@ bash install.sh
 
 参数只改已安装的主题。要把新透明度带到下一台电脑，可记下命令，或在独立副本中调整下文的 `fill-opacity` 后重新打包。
 
-在完整的雾璃源码仓库中，默认底色和不透明度由 `mist/theme/defaults.toml` 的 `fcitx.dark` 和 `fcitx.light` 管理。从仓库根目录运行 `python3 mist/theme/generate.py --target fcitx` 更新两份 `glass.svg`，加 `--check` 只读校验。复制本目录后，安装和恢复无需桌面包或 TOML 文件。
+在完整的雾璃源码仓库中，默认底色和不透明度由 `mist/core/defaults.toml` 的 `fcitx.dark` 和 `fcitx.light` 管理。从仓库根目录运行 `python3 mist/core/generate.py --target fcitx` 更新两份 `glass.svg`，加 `--check` 只读校验。复制本目录后，安装和恢复无需桌面包或 TOML 文件。
 
 ## 撤销最近一次更改
 

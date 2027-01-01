@@ -1,5 +1,5 @@
 import QtQuick
-import "../share/plasma/plasmoids/local.mist.floating/contents/ui"
+import "../plasma/plasmoids/local.mist.floating/contents/ui"
 
 Item {
     width: 430

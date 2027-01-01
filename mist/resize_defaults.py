@@ -75,7 +75,7 @@ def main():
     parser.add_argument("action", choices=("enable", "disable", "status"))
     args = parser.parse_args()
     sys.dont_write_bytecode = True
-    import install
+    from integration import install
     data = install.TARGET
     if args.action == "status":
         for name, path in entries(data).items():

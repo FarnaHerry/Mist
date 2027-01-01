@@ -1,0 +1,7 @@
+settings/preferences.py preferences.py
+settings/experiments_status.py experiments_status.py
+resize_defaults.py resize_defaults.py
+plasma/frames.py frames.py
+core/model.py theme/model.py
+core/defaults.toml theme/defaults.toml
+plasma/tasks.svg.in theme/tasks.svg.in

@@ -17,7 +17,7 @@ for module in QtCore QtGui QtWidgets QtWaylandClient QtWaylandGlobal; do
     includes+=(-I"$q/$module" -I"$p/$module/$version" -I"$p/$module/$version/$module")
 done
 # Use the same C++17 target, automoc and offscreen preview as the desktop package.
-cmake -S ../../style -B "$tmp/style" -DMIST_STYLE_ONLY=ON \
+cmake -S ../.. -B "$tmp/style" -DMIST_STYLE_ONLY=ON \
     -DMIST_REQUIRED_QT_VERSION="$version" -DCMAKE_BUILD_TYPE=Release -DCMAKE_SKIP_RPATH=ON
 cmake --build "$tmp/style" --parallel 2
 ctest --test-dir "$tmp/style" --output-on-failure

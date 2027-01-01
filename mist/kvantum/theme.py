@@ -9,7 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from xml.etree import ElementTree as ET
 
-# Window alpha, not transparency. Keep in sync with style/miststyle.cpp.
+# Window alpha, not transparency. Keep in sync with qt/widgets/miststyle.cpp.
 FAMILIES = {
     "MistKV": (.73, .67),
     "MistKVFiles": (.67, .56),

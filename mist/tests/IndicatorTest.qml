@@ -1,5 +1,5 @@
 import QtQuick
-import "../share/plasma/plasmoids/local.mist.indicators/contents/ui"
+import "../plasma/plasmoids/local.mist.indicators/contents/ui"
 
 Rectangle {
     width: 100; height: 40

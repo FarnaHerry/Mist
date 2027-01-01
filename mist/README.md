@@ -4,7 +4,7 @@
 
 ![雾璃浅色和深色](previews/modes.jpg)
 
-[浅色桌面](share/plasma/look-and-feel/local.mist.light/contents/previews/fullscreenpreview.jpg) · [深色桌面](share/plasma/look-and-feel/local.mist.glass/contents/previews/fullscreenpreview.jpg) · [Dock 对比](previews/dock-both.png) · [系统托盘对比](previews/status.png)
+[浅色桌面](plasma/look-and-feel/local.mist.light/contents/previews/fullscreenpreview.jpg) · [深色桌面](plasma/look-and-feel/local.mist.glass/contents/previews/fullscreenpreview.jpg) · [Dock 对比](previews/dock-both.png) · [系统托盘对比](previews/status.png)
 
 预览来自独立测试会话。部分旧预览仍使用 Breeze 图标。系统托盘的图标取决于设备状态和个人设置。
 
@@ -26,7 +26,7 @@
 | 圆角与动效 | 两种模式共用。Plasma 圆角重新登录生效，Qt 菜单圆角与悬停时长重开应用生效。0% 关闭悬停过渡 |
 | KWin 全局模糊 | 手动修改并应用后请求重载内置模糊，影响所有主题。保留特效开关和噪点设置。预览为近似效果 |
 
-[设置后端](preferences.py) 只在 `$XDG_CONFIG_HOME/mistrc` 的 `[Mist]` 组保存偏离默认值的整数。安装与校验在临时副本上叠加这些值，卸载保留个人覆盖。应用前检查配置是否过期和待替换的材质是否匹配，校验暂存内容，再逐文件替换。备份位于 `$XDG_DATA_HOME/mist-backups/settings-*/`，其中 `_config/` 与 `data/` 分别对应配置和数据目录。
+[设置后端](settings/preferences.py) 只在 `$XDG_CONFIG_HOME/mistrc` 的 `[Mist]` 组保存偏离默认值的整数。安装与校验在临时副本上叠加这些值，卸载保留个人覆盖。应用前检查配置是否过期和待替换的材质是否匹配，校验暂存内容，再逐文件替换。备份位于 `$XDG_DATA_HOME/mist-backups/settings-*/`，其中 `_config/` 与 `data/` 分别对应配置和数据目录。
 
 「实验」页分开列出受管启动项和进程实际加载的插件。关闭操作单独确认并立即执行。关闭受管启动项后重开应用。已有的 Wayland 实验副本需单独重新构建才能读取新覆盖。恢复 KWin 内置模糊只影响当前会话，保留自动启动设置。
 
@@ -176,13 +176,21 @@ Plasma 升级后若搜索框显示异常，可重新运行安装命令生成与�
 
 安装器会配置 `mist-dolphin.path` 和 `mist-session.path`。登录或切换主题时，前者同步 Konsole 配色与系统设置的背景，并在写入后通知已打开的系统设置重新读取配色。后者同步注销界面。两者均由 systemd 用户会话触发。其他应用继承全局 Qt 样式。升级时只迁移旧版生成的应用配置、对应的 Kvantum 分配和可识别的旧主题文件，保留个人规则及其他主题。
 
+## 源码与安装目录
+
+按[源码导航](../README.md#源码导航)选择负责绘制的组件。原生构建从本目录的 [CMakeLists.txt](CMakeLists.txt) 进入，具体命令见 [Qt Widgets 构建和测试](qt/widgets/README.md#构建和测试)。
+
+- [安装器](integration/install.py) 的 `PARTS` 把资源映射到用户数据目录。Plasma 和 KWin 包保留各自的包内结构，壁纸从 `plasma/wallpapers/` 安装到 `wallpapers/`，会话脚本从 `integration/services/` 安装到 `mist/`。
+- [设置中心清单](settings/settings.files) 每行依次列出源码路径和后端目录内的目标路径。CMake 预览与用户安装共用它。
+- [Kirigami 弹窗实验](experiments/kirigami-dialog/) 仅在局部缓存模式下加载 [Qt Quick 背景组件](qt/quick/kirigami/MistBackdrop.qml)。常规安装不覆盖系统 QML。
+
 ## 调整与测试
 
 在 雾璃 桌面下运行 `python3 check_appearance.py`，可以只读核对当前 KDE 外观、GTK 3/4 图标和指针配置。手动选择的个人外观也可能出现在差异列表中。此检查不比较个人壁纸、面板布局或应用内缓存。
 
 如果从其他主题切回后仍看到旧图标，在本机的 Plasma systemd 用户会话下可运行 `python3 check_appearance.py --refresh`。它会重新应用当前 雾璃 的外观默认值，覆盖该主题管理的个人外观选项，然后重载 Plasma 桌面外壳。面板会短暂消失，布局、固定应用和日夜计划保留。个别应用自行缓存的图标可能需要重开应用后更新。
 
-在 [theme/defaults.toml](theme/defaults.toml) 调整深浅两套材质。先用 `out=$(mktemp -d)` 创建临时目录，运行 `python3 theme/generate.py --target desktop --out "$out"` 查看生成结果，再用 `python3 theme/generate.py --target desktop` 更新仓库中的桌面资源。添加 `--check` 只读校验。个人配置合并发生在安装阶段，生成器只处理仓库模板。
+在 [core/defaults.toml](core/defaults.toml) 调整深浅两套材质。先用 `out=$(mktemp -d)` 创建临时目录，运行 `python3 core/generate.py --target desktop --out "$out"` 查看生成结果，再用 `python3 core/generate.py --target desktop` 更新仓库中的桌面资源。添加 `--check` 只读校验。个人配置合并发生在安装阶段，生成器只处理仓库模板。
 
 | 参数 | 影响范围 |
 | --- | --- |
@@ -192,11 +200,11 @@ Plasma 升级后若搜索框显示异常，可重新运行安装命令生成与�
 | `decoration` | 原生和旧 QML 标题栏、圆角与遮罩。32 像素遮罩需留出中心，半径取 1 到 15 |
 | `plasma`、`notification` | 顶栏、Dock、普通弹窗和 KRunner 共用材质。通知独立，opaque 变体共用 `opaque_opacity` |
 | `selection` | 顶栏与 Dock 的选中标记、原生任务图形，浅色同时用于工作区按钮 |
-| `fcitx` | 单独执行 `python3 theme/generate.py --target fcitx` 更新配套包的两份 `glass.svg` |
+| `fcitx` | 单独执行 `python3 core/generate.py --target fcitx` 更新配套包的两份 `glass.svg` |
 
-Dock 任务跟踪与工作区、窗口切换器的选中标记在 [theme/qml/](theme/qml/) 维护。[components.py](theme/components.py) 把组件和常量输出到各包的 `contents/ui`。修改共享源、[任务图形模板](theme/tasks.svg.in) 或选中色后运行 `python3 theme/generate.py --target desktop`。更新后重新登录即可加载新组件，不需要重建面板。
+Dock 任务跟踪与工作区、窗口切换器的选中标记在 [qt/quick/components/](qt/quick/components/) 维护。[components.py](core/components.py) 把组件和常量输出到各包的 `contents/ui`。修改共享源、[任务图形模板](plasma/tasks.svg.in) 或选中色后运行 `python3 core/generate.py --target desktop`。更新后重新登录即可加载新组件，不需要重建面板。
 
-单独更新 Plasma 背景可运行 `python3 frames.py`，更新 Qt 样式头文件和 Konsole 配色可运行 `python3 glass.py`。修改启动画面模板、会话图标或进度条后执行 `python3 system_assets.py`。交互测试依赖 PySide6。
+单独更新 Plasma 背景可运行 `python3 frames.py`，更新 Qt 样式头文件和 Konsole 配色可运行 `python3 glass.py`。修改启动画面模板、会话图标或进度条后执行 `python3 plasma/system_assets.py`。交互测试依赖 PySide6。
 
 ```sh
 python3 tests/test_preferences.py

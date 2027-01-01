@@ -1,0 +1,14 @@
+{
+  "KPlugin": {
+    "Id": "local.mist.dock",
+    "Name": "雾璃 · 悬浮程序坞",
+    "Icon": "preferences-desktop-theme",
+    "Version": "0.2.1",
+    "License": "MIT"
+  },
+  "X-Plasma-ContainmentCategories": [
+    "panel"
+  ],
+  "X-Plasma-Shell": "plasmashell",
+  "KPackageStructure": "Plasma/LayoutTemplate"
+}

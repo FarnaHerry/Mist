@@ -9,8 +9,8 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-import preferences as prefs
-import experiments_status as experiments
+from settings import preferences as prefs
+from settings import experiments_status as experiments
 import resize_defaults
 
 
@@ -29,7 +29,7 @@ class Settings(unittest.TestCase):
                           XDG_DATA_HOME=str(self.data), PATH=os.environ['PATH']), clear=True))
         self.enterContext(patch.multiple(prefs, CONFIG=self.config, DATA=self.data))
         for folder in ('konsole', 'plasma/desktoptheme'):
-            shutil.copytree(ROOT / 'share' / folder, self.data / folder)
+            shutil.copytree(ROOT / folder, self.data / folder)
         self.panel = self.data / 'plasma/desktoptheme/mist-glass/widgets/panel-background.svg'
         self.scheme = self.data / 'konsole/MistGlassDark.colorscheme'
         self.profile = self.scheme.with_suffix('.profile')

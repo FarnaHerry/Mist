@@ -11,8 +11,8 @@ from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlComponent, QQmlEngine
 
 TESTS = Path(__file__).resolve().parent
-SHARE = TESTS.parent / 'share'
-PLASMA = SHARE / 'plasma'
+ROOT = TESTS.parent
+PLASMA = ROOT / 'plasma'
 
 
 def compile_qml(engine, path):
@@ -63,8 +63,8 @@ def check_layout(engine):
 def check_packages(engine, temp):
     # KWin registers org.kde.kwin in process. Load its reusable UI separately.
     for package in [*(PLASMA / 'plasmoids').glob('local.mist.*'),
-                    SHARE / 'kwin/scripts/local.mist.desktops',
-                    SHARE / 'kwin/tabbox/local.mist.switcher']:
+                    ROOT / 'kwin/scripts/local.mist.desktops',
+                    ROOT / 'kwin/tabbox/local.mist.switcher']:
         with TemporaryDirectory(dir=temp) as folder:
             ui = shutil.copytree(package, Path(folder) / package.name) / 'contents/ui'
             entry = {'local.mist.switcher': 'SelectionMark.qml',

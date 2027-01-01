@@ -1,0 +1,10 @@
+{
+  "KPlugin": {
+    "Id": "mist-glass",
+    "Name": "Mist Dark",
+    "Icon": "preferences-desktop-theme",
+    "Version": "0.2.1",
+    "License": "MIT"
+  },
+  "X-Plasma-API": "5.0"
+}

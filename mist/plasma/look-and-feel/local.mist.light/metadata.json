@@ -1,0 +1,12 @@
+{
+  "KPlugin": {
+    "Id": "local.mist.light",
+    "Name": "Mist Light",
+    "Icon": "preferences-desktop-theme-global",
+    "Version": "0.2.1",
+    "License": "MIT"
+  },
+  "X-KDE-fallbackPackage": "org.kde.breeze.desktop",
+  "X-Plasma-APIVersion": "2",
+  "KPackageStructure": "Plasma/LookAndFeel"
+}

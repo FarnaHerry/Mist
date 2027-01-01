@@ -9,18 +9,18 @@ import unittest
 from xml.etree import ElementTree
 
 MIST = Path(__file__).resolve().parents[1]
-KONSOLE = MIST / 'share/konsole'
-SOURCE = MIST / 'theme/defaults.toml'
-GENERATOR = MIST / 'theme/generate.py'
-HEADER = Path('mist/style/generated/mist_theme.h')
-FRAME = HEADER.with_name('mist_decoration.h')
-UI = Path('mist/share/kwin/decorations/local.mist.window/contents/ui')
-PLASMA = Path('mist/share/plasma/desktoptheme')
+KONSOLE = MIST / 'konsole'
+SOURCE = MIST / 'core/defaults.toml'
+GENERATOR = MIST / 'core/generate.py'
+HEADER = Path('mist/qt/widgets/generated/mist_theme.h')
+FRAME = Path('mist/kwin/decorations/native/generated/mist_decoration.h')
+UI = Path('mist/kwin/decorations/local.mist.window/contents/ui')
+PLASMA = Path('mist/plasma/desktoptheme')
 APPLETS = PLASMA.parent / 'plasmoids'
-KWIN = Path('mist/share/kwin')
+KWIN = Path('mist/kwin')
 FCITX = Path('fcitx5-mist-glass')
 GLASS = FCITX / 'themes/mist-glass-dark/glass.svg'
-DARK = Path('mist/share/konsole/MistGlassDark.colorscheme')
+DARK = Path('mist/konsole/MistGlassDark.colorscheme')
 
 
 class KonsoleBaseline(unittest.TestCase):
@@ -150,7 +150,7 @@ class Generation(unittest.TestCase):
         profiles.mkdir()
         profile = profiles / 'MistGlassDark.profile'
         profile.write_text('[General]\nCommand=/bin/zsh\n')
-        target = self.out / 'mist/share/konsole'
+        target = self.out / 'mist/konsole'
         target.parent.mkdir(parents=True)
         target.symlink_to(profiles)
         self.generate(success=False)
@@ -272,9 +272,10 @@ class Generation(unittest.TestCase):
     def test_frames_import_and_cli(self):
         package = self.root / 'mist'
         package.mkdir()
-        shutil.copy(MIST / 'frames.py', package)
-        subprocess.run([sys.executable, '-B', '-c', 'import mist.frames'], cwd=self.root, check=True)
-        self.assertFalse((package / 'share').exists())
+        (package / 'plasma').mkdir()
+        shutil.copy(MIST / 'plasma/frames.py', package / 'plasma')
+        subprocess.run([sys.executable, '-B', '-c', 'import mist.plasma.frames'], cwd=self.root, check=True)
+        self.assertFalse((package / 'plasma/desktoptheme').exists())
         self.generate(script=MIST / 'frames.py')
         self.assertEqual(len(self.files()), 22)
         self.assertTrue(all(p.is_relative_to(PLASMA) for p in self.files()))

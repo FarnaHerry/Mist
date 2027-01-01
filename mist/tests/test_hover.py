@@ -33,7 +33,7 @@ move(inside,wait)
 assert get("raised") and get("iconY") == -5
 assert abs(get("containerScale")-1.09)<0.001
 assert get("decorations") == 0
-theme = Path(__file__).resolve().parents[1] / "share/plasma/desktoptheme/mist-glass"
+theme = Path(__file__).resolve().parents[1] / "plasma/desktoptheme/mist-glass"
 frame = ElementTree.parse(theme / "widgets/tasks.svg").find(".//*[@id='launcher-hover-bottom']")
 assert frame is not None and frame.get("height") == "8"
 assert all(shape.get("fill") == "none" for shape in frame.iter())

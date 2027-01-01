@@ -12,4 +12,4 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -B mist/tests/test_theme.py
-      - run: python3 -B mist/theme/generate.py --check
+      - run: python3 -B mist/core/generate.py --check

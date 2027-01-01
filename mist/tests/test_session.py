@@ -9,8 +9,7 @@ import unittest
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
-SHARE = ROOT / "share"
-SESSION = SHARE / "mist/session.py"
+SESSION = ROOT / "integration/services/session.py"
 
 
 class SessionTests(unittest.TestCase):
@@ -90,21 +89,21 @@ class SessionTests(unittest.TestCase):
 
     def test_packages(self):
         for kind, name in [('tabbox', 'local.mist.switcher'), ('scripts', 'local.mist.desktops')]:
-            path = SHARE / 'kwin' / kind / name
+            path = ROOT / 'kwin' / kind / name
             self.assertEqual(json.loads((path / 'metadata.json').read_text())['KPlugin']['Id'], name)
             self.assertTrue((path / 'contents/ui/main.qml').is_file())
         for mode, suffix, images in [('glass', '', 'images_dark'), ('light', '-light', 'images')]:
             theme = 'local.mist.' + mode
-            path = SHARE / 'plasma/look-and-feel' / theme / 'contents'
+            path = ROOT / 'plasma/look-and-feel' / theme / 'contents'
             defaults = (path / 'defaults').read_text()
             self.assertIn('LayoutName=local.mist.switcher', defaults)
             self.assertIn('[ksplashrc][KSplash]\nTheme=' + theme, defaults)
             self.assertIn('[kcminputrc][Mouse]\ncursorTheme=MistIce', defaults)
             splash = path / 'splash/Splash.qml'
-            src = f'../../../../../wallpapers/MistTide/contents/{images}/1536x1024.png'
-            self.assertIn(src, splash.read_text())
-            self.assertTrue((splash.parent / src).is_file())
-            meter = SHARE / f'plasma/desktoptheme/mist-glass{suffix}/widgets/bar_meter_horizontal.svg'
+            wallpaper = f'wallpapers/MistTide/contents/{images}/1536x1024.png'
+            self.assertIn('../../../../../' + wallpaper, splash.read_text())
+            self.assertTrue((ROOT / 'plasma' / wallpaper).is_file())
+            meter = ROOT / f'plasma/desktoptheme/mist-glass{suffix}/widgets/bar_meter_horizontal.svg'
             ids = {node.get('id') for node in ElementTree.parse(meter).iter()}
             for state in ('active', 'inactive'):
                 self.assertEqual(len([i for i in ids if i and i.startswith('bar-' + state + '-')]), 9)

@@ -24,7 +24,7 @@ python3 ../../resize_defaults.py disable
 
 只对新进程生效。直接执行应用命令、通过 D-Bus 打开文件夹或复用已有 Dolphin 进程可能绕过启动器。不要把实验目录写入全局 `QT_PLUGIN_PATH`。插件保留标准 wayland 名称，启动后会恢复子进程的插件搜索路径。
 
-构建前会用 `python3 -B ../../theme/generate.py --target qt --check` 核对 Qt 材质和终端配色，与常规插件共用生成头文件。样式与常规安装共用 CMake 的 C++17 目标和离屏预览检查，只有缓冲插件直接使用 C++20 和 Qt 私有头文件。构建需要 Python 3.11+、CMake 3.20+、Bash、g++、qtpaths6、moc、Qt Base 与 Qt Wayland 的 6.12.1 公共和私有开发头文件、Wayland Client、xkbcommon、KF6 WindowSystem 开发文件。独立 SDK 用 `CMAKE_PREFIX_PATH` 指向 Qt 与 KF6 的安装前缀。缓冲插件的头文件和工具仍可用 `QT_HEADERS`、`QT_PRIVATE_HEADERS`、`QT_MOC` 指定。产物为用户数据目录下 `mist-resize/6.12.1` 里的 `platforms/libmistwayland.so` 和 `styles/libmiststyle.so`。彻底卸载时先关闭自动启动项，再删除这两个文件和同目录的 `ready` 标记。手动测试可以用 MIST_RESIZE_ROOT 指定独立目录。
+构建前会用 `python3 -B ../../core/generate.py --target qt --check` 核对 Qt 材质和终端配色，与常规插件共用生成头文件。样式与常规安装共用 CMake 的 C++17 目标和离屏预览检查，只有缓冲插件直接使用 C++20 和 Qt 私有头文件。构建需要 Python 3.11+、CMake 3.20+、Bash、g++、qtpaths6、moc、Qt Base 与 Qt Wayland 的 6.12.1 公共和私有开发头文件、Wayland Client、xkbcommon、KF6 WindowSystem 开发文件。独立 SDK 用 `CMAKE_PREFIX_PATH` 指向 Qt 与 KF6 的安装前缀。缓冲插件的头文件和工具仍可用 `QT_HEADERS`、`QT_PRIVATE_HEADERS`、`QT_MOC` 指定。产物为用户数据目录下 `mist-resize/6.12.1` 里的 `platforms/libmistwayland.so` 和 `styles/libmiststyle.so`。彻底卸载时先关闭自动启动项，再删除这两个文件和同目录的 `ready` 标记。手动测试可以用 MIST_RESIZE_ROOT 指定独立目录。
 
 ## 工作范围
 

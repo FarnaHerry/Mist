@@ -12,7 +12,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-import konsole
+from integration import konsole
 
 
 class KonsoleTest(unittest.TestCase):
@@ -25,7 +25,7 @@ class KonsoleTest(unittest.TestCase):
         self.profile.parent.mkdir(parents=True)
 
     def prepare(self):
-        return konsole.prepare(ROOT/'share', self.data, self.stage, False)
+        return konsole.prepare(ROOT, self.data, self.stage, False)
 
     def test_add_missing_binding_preserving_other_lines(self):
         original = b'[General]\r\nCommand=/bin/zsh\r\nName[fr]=Mon profil\r\n[Appearance]\r\nFont=Mono,11'
@@ -105,6 +105,14 @@ class InstallTest(unittest.TestCase):
             path = config / 'systemd/user/graphical-session.target.wants/mist-dolphin.path'
             install()
             install('--check')
+            # The splash URL is relative to the installed package, not the checkout.
+            for mode, images in (('glass', 'images_dark'), ('light', 'images')):
+                splash = data / f'plasma/look-and-feel/local.mist.{mode}/contents/splash/Splash.qml'
+                wallpaper = f'wallpapers/MistTide/contents/{images}/1536x1024.png'
+                relative = '../../../../../' + wallpaper
+                self.assertIn(relative, splash.read_text())
+                self.assertEqual((splash.parent / relative).read_bytes(),
+                                 (ROOT / 'plasma' / wallpaper).read_bytes())
             applets = data / 'plasma/plasmoids'
             for name in ('indicators', 'hover', 'floating', 'spaces'):
                 ui = applets / f'local.mist.{name}/contents/ui'
@@ -135,19 +143,21 @@ class InstallTest(unittest.TestCase):
             install()
             install('--check')
             receipt = json.loads((data / 'mist/native-style.json').read_text())
-            sources = (ROOT / 'style/miststyle.sources').read_text().splitlines()
+            sources = (ROOT / 'qt/widgets/miststyle.sources').read_text().splitlines()
             inputs = receipt['inputs']
             self.assertIn('-DCMAKE_BUILD_TYPE=Release', inputs['options'])
             self.assertTrue({'Qt', 'Qt6Qml', 'KF6WindowSystem', 'KF6CoreAddons',
                              'kdecorations3'} <= inputs['abi'].keys())
             self.assertIn('generated/mist_theme.h', sources)
             for folder in ('adapters', 'controls', 'materials', 'surfaces'):
-                for source_path in (ROOT / 'style' / folder).iterdir():
+                for source_path in (ROOT / 'qt/widgets' / folder).iterdir():
                     if source_path.suffix in ('.cpp', '.h'):
-                        self.assertIn(str(source_path.relative_to(ROOT / 'style')), sources)
-            for source in ['generated/mist_decoration.h', 'miststyle.sources', *sources]:
-                self.assertEqual(receipt['inputs'][source],
-                                 hashlib.sha256((ROOT / 'style' / source).read_bytes()).hexdigest(), source)
+                        self.assertIn(str(source_path.relative_to(ROOT / 'qt/widgets')), sources)
+            native = ['CMakeLists.txt', 'kwin/decorations/native/generated/mist_decoration.h',
+                      'kwin/decorations/native/mistframe.cpp', 'settings/settings.cpp', 'settings/settings.files']
+            native.extend('qt/widgets/' + name for name in ['miststyle.sources', *sources])
+            for source in native:
+                self.assertEqual(inputs[source], hashlib.sha256((ROOT / source).read_bytes()).hexdigest(), source)
             self.assertTrue((frame / 'contents/ui/MistDecoration.js').is_file())
             self.assertTrue(path.is_symlink() and path.exists())
             self.assertTrue(corners.is_file() and (frame / "contents/ui/Shape.qml").is_file())
@@ -163,7 +173,7 @@ class InstallTest(unittest.TestCase):
             before = snapshot()
             install()
             self.assertEqual(before, snapshot())
-            header = project / 'style/materials/preferences.h'
+            header = project / 'qt/widgets/materials/preferences.h'
             original = header.read_bytes()
             header.write_bytes(original + b'\n#error cache invalidation test\n')
             self.assertIn('与源码不符', reject('--check'))

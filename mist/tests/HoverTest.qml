@@ -1,5 +1,5 @@
 import QtQuick
-import "../share/plasma/plasmoids/local.mist.hover/contents/ui"
+import "../plasma/plasmoids/local.mist.hover/contents/ui"
 
 Item {
     id: root

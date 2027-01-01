@@ -1,7 +1,7 @@
 import QtQuick
 import QtQml.Models
-import "../share/plasma/plasmoids/local.mist.floating/contents/ui" as Top
-import "../share/plasma/plasmoids/local.mist.hover/contents/ui" as Dock
+import "../plasma/plasmoids/local.mist.floating/contents/ui" as Top
+import "../plasma/plasmoids/local.mist.hover/contents/ui" as Dock
 
 Item {
     id: root

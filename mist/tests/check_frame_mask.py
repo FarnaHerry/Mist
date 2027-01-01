@@ -49,7 +49,7 @@ def check(directory):
 
 
 def check_build(build):
-    source = Path(__file__).resolve().parents[1] / 'share/kwin/decorations/local.mist.window/contents/ui'
+    source = Path(__file__).resolve().parents[1] / 'kwin/decorations/local.mist.window/contents/ui'
     with TemporaryDirectory() as temp:
         ui = shutil.copytree(source, Path(temp) / 'ui')
         shutil.copy2(build / 'libmistcorners.so', ui / 'frame')

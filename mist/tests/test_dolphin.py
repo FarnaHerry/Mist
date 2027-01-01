@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "share/mist/dolphin.py"
+SCRIPT = ROOT / "integration/services/dolphin.py"
 
 
 class DolphinTest(unittest.TestCase):
@@ -33,7 +33,7 @@ class DolphinTest(unittest.TestCase):
 
     def test_native_defaults(self):
         for package, mode in (("local.mist.glass", "Dark"), ("local.mist.light", "Light")):
-            theme = ROOT / "share/plasma/look-and-feel" / package / "contents/defaults"
+            theme = ROOT / "plasma/look-and-feel" / package / "contents/defaults"
             self.assertIn("[kdeglobals][KDE]\nwidgetStyle=Mist\n", theme.read_text())
             self.sync(package)
             self.sync(package)
